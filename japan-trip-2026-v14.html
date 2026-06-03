@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan Trip 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1a1410; --rice:#f7f3ec; --washi:#ede8df; --red:#c0392b;
+  --gold:#b8963e; --mist:#8a9aa8; --deep:#2c1f14; --body:#5a5048;
+  --green:#2e7d32; --green-bg:#f1f8f1; --amber:#f57f17; --amber-bg:#fffde7;
+  --food:#5c6b4a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--rice);color:var(--ink);font-family:"Cormorant Garamond",serif;overflow-x:hidden;font-size:16px;}
+.nav{position:sticky;top:0;z-index:100;background:rgba(247,243,236,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(184,150,62,0.2);padding:0.7rem 1.5rem;display:flex;gap:0.4rem;justify-content:center;flex-wrap:wrap;}
+.nav button{font-family:"Space Mono",monospace;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.4rem 1rem;border:1px solid transparent;border-radius:2px;cursor:pointer;background:none;color:var(--mist);transition:all 0.2s;}
+.nav button:hover,.nav button.active{border-color:var(--red);color:var(--red);}
+#simple-toggle{margin-left:0.5rem;}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem 2rem;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(192,57,43,0.05) 0%,transparent 70%);}
+.hero-tag{font-family:"Space Mono",monospace;font-size:0.62rem;letter-spacing:0.35em;color:var(--red);text-transform:uppercase;margin-bottom:1.5rem;opacity:0.8;}
+.hero h1{font-size:clamp(3rem,9vw,7rem);font-weight:300;line-height:1.05;color:var(--deep);letter-spacing:-0.02em;}
+.hero h1 em{font-style:italic;color:var(--red);}
+.hero-line{width:1px;height:40px;background:var(--gold);margin:2rem auto;opacity:0.5;}
+.hero-meta{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;}
+.meta-item{font-family:"Space Mono",monospace;font-size:0.58rem;letter-spacing:0.2em;color:var(--mist);text-transform:uppercase;}
+.meta-item span{display:block;font-family:"Cormorant Garamond",serif;font-size:1rem;letter-spacing:0.05em;color:var(--ink);margin-top:0.3rem;}
+.section{max-width:900px;margin:0 auto;padding:4rem 1.5rem;}
+.section-header{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;margin-bottom:2.5rem;}
+.section-num{font-family:"Space Mono",monospace;font-size:0.52rem;letter-spacing:0.3em;color:var(--red);opacity:0.7;writing-mode:vertical-rl;transform:rotate(180deg);padding-top:0.5rem;}
+.section-title h2{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:300;line-height:1.1;color:var(--deep);}
+.section-title h2 em{color:var(--red);font-style:italic;}
+.section-subtitle{font-family:"Space Mono",monospace;font-size:0.58rem;letter-spacing:0.2em;color:var(--mist);margin-top:0.4rem;text-transform:uppercase;}
+.city-div{text-align:center;padding:2rem;position:relative;}
+.city-div::before{content:"";position:absolute;left:10%;right:10%;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.4;}
+.city-div-inner{position:relative;background:var(--rice);display:inline-block;padding:0 2rem;}
+.city-div-text{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:300;color:var(--red);opacity:0.5;letter-spacing:0.6em;font-style:italic;}
+.info-box{margin-bottom:1.5rem;padding:1.1rem 1.3rem;background:rgba(192,57,43,0.04);border-left:2.5px solid var(--red);}
+.info-box .ib-label{font-family:"Space Mono",monospace;font-size:0.55rem;letter-spacing:0.3em;color:var(--red);text-transform:uppercase;margin-bottom:0.5rem;}
+.info-box p{font-size:0.9rem;color:var(--body);line-height:1.7;font-weight:300;}
+.gion-box{margin-bottom:2rem;padding:1.5rem;background:linear-gradient(135deg,rgba(192,57,43,0.06),rgba(184,150,62,0.06));border:1px solid rgba(184,150,62,0.3);}
+.gion-box .gion-label{font-family:"Space Mono",monospace;font-size:0.55rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:0.6rem;}
+.gion-box h3{font-family:"Cormorant Garamond",serif;font-size:1.4rem;font-weight:400;color:var(--deep);margin-bottom:0.6rem;}
+.gion-box p{font-size:0.92rem;color:var(--body);line-height:1.75;font-weight:300;}
+.day-card{margin-bottom:2px;border:1px solid rgba(26,20,16,0.1);background:rgba(255,255,255,0.5);overflow:hidden;transition:box-shadow 0.3s;}
+.day-card:hover{box-shadow:0 4px 20px rgba(192,57,43,0.08);}
+.day-header{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:1.2rem;padding:1.1rem 1.6rem;cursor:pointer;user-select:none;}
+.day-date{font-family:"Space Mono",monospace;font-size:0.55rem;letter-spacing:0.12em;color:var(--mist);text-transform:uppercase;line-height:1.6;}
+.day-date strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:300;color:var(--red);letter-spacing:0;line-height:1;margin-bottom:0.15rem;}
+.day-title h3{font-size:1.1rem;font-weight:400;color:var(--deep);}
+.day-title .dsub{font-family:"Space Mono",monospace;font-size:0.52rem;letter-spacing:0.18em;color:var(--mist);text-transform:uppercase;margin-top:0.15rem;}
+.day-toggle{font-size:0.9rem;color:var(--gold);transition:transform 0.3s;}
+.day-card.open .day-toggle{transform:rotate(180deg);}
+.day-body{display:none;padding:1.3rem 1.6rem;border-top:1px solid rgba(26,20,16,0.06);}
+.day-card.open .day-body{display:block;}
+.activities{list-style:none;display:flex;flex-direction:column;gap:0.8rem;}
+.activity{display:grid;grid-template-columns:90px 1fr;gap:0.9rem;align-items:start;}
+.act-time{font-family:"Space Mono",monospace;font-size:0.58rem;letter-spacing:0.1em;color:var(--gold);padding-top:0.1rem;}
+.act-content strong{display:block;font-size:0.97rem;font-weight:600;color:var(--deep);line-height:1.3;}
+.act-content p{font-size:0.9rem;color:var(--body);line-height:1.6;margin-top:0.15rem;font-weight:300;}
+.act-ref{font-family:"Space Mono",monospace;font-size:0.52rem;letter-spacing:0.08em;margin-top:0.35rem;}
+.act-ref.booked{color:var(--green);}
+.act-ref.note{color:var(--mist);}
+.act-ref.warn{color:var(--amber);}
+.food-section{margin-top:1.2rem;padding-top:1rem;border-top:1px dashed rgba(92,107,74,0.3);}
+.food-section .food-label{font-family:"Space Mono",monospace;font-size:0.52rem;letter-spacing:0.25em;color:var(--food);text-transform:uppercase;margin-bottom:0.6rem;}
+.food-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+.food-card{padding:0.7rem 0.9rem;background:rgba(92,107,74,0.05);border-left:2px solid rgba(92,107,74,0.3);}
+.food-card .fc-meal{font-family:"Space Mono",monospace;font-size:0.5rem;letter-spacing:0.2em;color:var(--food);text-transform:uppercase;margin-bottom:0.25rem;}
+.food-card strong{display:block;font-size:0.88rem;font-weight:600;color:var(--deep);margin-bottom:0.15rem;}
+.food-card p{font-size:0.82rem;color:var(--body);line-height:1.5;font-weight:300;}
+.food-card .fc-note{font-family:"Space Mono",monospace;font-size:0.48rem;color:var(--mist);margin-top:0.2rem;letter-spacing:0.05em;}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;margin-top:1.5rem;}
+.tip-card{padding:1.3rem;background:white;border:1px solid rgba(26,20,16,0.08);}
+.tip-card h4{font-size:0.9rem;font-weight:600;color:var(--deep);margin-bottom:0.4rem;}
+.tip-card p{font-size:0.82rem;color:var(--body);line-height:1.65;font-weight:300;}
+.costs-section{max-width:900px;margin:0 auto;padding:4rem 1.5rem;}
+.person-cost-block{margin-bottom:2.5rem;border:1px solid rgba(26,20,16,0.1);background:white;}
+.person-cost-header{padding:1rem 1.4rem;background:var(--deep);color:white;display:flex;justify-content:space-between;align-items:center;}
+.person-cost-header h3{font-family:"Cormorant Garamond",serif;font-size:1.2rem;font-weight:300;letter-spacing:0.05em;}
+.person-cost-header .total-badge{font-family:"Space Mono",monospace;font-size:0.62rem;letter-spacing:0.1em;background:var(--red);padding:0.25rem 0.7rem;border-radius:2px;}
+.cost-row{display:grid;grid-template-columns:1fr auto;padding:0.55rem 1.4rem;border-bottom:1px solid rgba(26,20,16,0.06);font-size:0.88rem;}
+.cost-row:last-child{border-bottom:none;}
+.cost-label{color:var(--body);font-weight:300;}
+.cost-label em{font-style:normal;font-family:"Space Mono",monospace;font-size:0.7rem;color:var(--mist);display:block;margin-top:0.1rem;}
+.cost-amt{font-family:"Space Mono",monospace;font-size:0.78rem;color:var(--deep);font-weight:700;}
+.cost-category{padding:0.4rem 1.4rem;background:var(--washi);}
+.cost-category span{font-family:"Space Mono",monospace;font-size:0.5rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--mist);}
+.cost-subtotal{display:grid;grid-template-columns:1fr auto;padding:0.7rem 1.4rem;background:rgba(247,243,236,0.8);border-top:2px solid var(--gold);}
+.cost-subtotal span{font-family:"Space Mono",monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--deep);font-weight:700;}
+.cost-subtotal .sub-amt{color:var(--red);font-size:0.85rem;}
+.packing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;margin-top:1.5rem;}
+.pack-card{padding:1.3rem;background:white;border:1px solid rgba(26,20,16,0.08);}
+.pack-card h4{font-size:0.9rem;font-weight:600;color:var(--deep);margin-bottom:0.6rem;}
+.pack-card ul{list-style:none;}
+.pack-card ul li{font-size:0.82rem;color:var(--body);line-height:1.6;font-weight:300;padding:0.18rem 0;border-bottom:1px solid rgba(26,20,16,0.04);}
+.pack-card ul li:last-child{border-bottom:none;}
+.pack-card ul li.warn{color:var(--red);font-weight:400;}
+.simple-schedule{display:none;}
+body.simple .hero{min-height:0;padding:2rem 1.5rem;}
+body.simple .hero h1{font-size:2rem;}
+body.simple .hero-line{display:none;}
+body.simple .city-div{padding:0.8rem;}
+body.simple .section{padding:1.5rem;}
+body.simple .section-header{margin-bottom:1rem;}
+body.simple .info-box{display:none;}
+body.simple .gion-box{display:none;}
+body.simple .day-body{display:block!important;}
+body.simple .day-toggle{display:none;}
+body.simple .day-header{cursor:default;padding:0.6rem 1rem;background:var(--washi);}
+body.simple .day-date strong{font-size:1rem;}
+body.simple .day-card{margin-bottom:1px;box-shadow:none;}
+body.simple .act-content p{display:none;}
+body.simple .act-ref{display:none;}
+body.simple .food-section{display:none;}
+body.simple .activity{gap:0.5rem;}
+body.simple .activities{gap:0.3rem;}
+body.simple .day-body{padding:0.5rem 1rem;}
+body.simple .tips-grid{display:none;}
+body.simple .packing-grid{display:none;}
+body.simple .person-cost-block{display:none;}
+body.simple .simple-schedule{display:block!important;}
+.sdr{display:grid;grid-template-columns:110px 1fr;gap:0.5rem;padding:0.5rem 0;border-bottom:1px solid rgba(26,20,16,0.06);font-size:0.88rem;align-items:start;}
+.sdr-date{font-family:"Space Mono",monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--red);text-transform:uppercase;line-height:1.5;padding-top:0.1rem;}
+.sdr-content strong{color:var(--deep);font-weight:600;display:block;font-size:0.92rem;}
+.sdr-where{font-family:"Space Mono",monospace;font-size:0.52rem;letter-spacing:0.1em;color:var(--mist);margin-top:0.15rem;display:block;}
+.sdr-city{background:rgba(192,57,43,0.03);padding-left:0.5rem;}
+footer{text-align:center;padding:3rem 2rem;font-family:"Space Mono",monospace;font-size:0.55rem;letter-spacing:0.3em;color:var(--mist);text-transform:uppercase;border-top:1px solid rgba(184,150,62,0.2);}
+@media(max-width:600px){
+  .day-header{grid-template-columns:60px 1fr auto;gap:0.8rem;padding:0.9rem 1rem;}
+  .day-body{padding:1rem;}
+  .activity{grid-template-columns:70px 1fr;}
+  .section-header{grid-template-columns:1fr;}
+  .section-num{writing-mode:horizontal-tb;transform:none;}
+  .food-grid{grid-template-columns:1fr;}
+}
+/* FOOD TOGGLE */
+.food-toggle-btn { display:flex; align-items:center; gap:0.5rem; margin-top:1rem; padding:0.45rem 0.9rem; background:none; border:1px solid rgba(92,107,74,0.3); border-radius:2px; cursor:pointer; font-family:"Space Mono",monospace; font-size:0.52rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--food); transition:all 0.2s; width:100%; justify-content:center; }
+.food-toggle-btn:hover { background:rgba(92,107,74,0.05); border-color:var(--food); }
+.food-toggle-btn .ftb-arrow { transition:transform 0.3s; font-size:0.7rem; }
+.food-toggle-btn.open .ftb-arrow { transform:rotate(180deg); }
+.food-section-inner { max-height:0; overflow:hidden; transition:max-height 0.3s ease; }
+.food-section-inner.open { max-height:600px; }
+
+/* DAY MAP */
+
+
+/* DAY MAP */
+.map-toggle-btn { display:flex; align-items:center; gap:0.5rem; margin-top:1rem; padding:0.5rem 0.9rem; background:none; border:1px solid rgba(184,150,62,0.4); border-radius:2px; cursor:pointer; font-family:"Space Mono",monospace; font-size:0.55rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); transition:all 0.2s; width:100%; justify-content:center; }
+.map-toggle-btn:hover { background:rgba(184,150,62,0.06); border-color:var(--gold); }
+.map-toggle-btn .mtb-arrow { transition:transform 0.3s; font-size:0.7rem; }
+.map-toggle-btn.open .mtb-arrow { transform:rotate(180deg); }
+.day-map-wrap { display:none; margin-top:0.8rem; border:1px solid rgba(26,20,16,0.1); overflow:hidden; }
+.day-map-wrap.open { display:block; }
+.map-header-bar { padding:0.6rem 1rem; background:var(--deep); color:white; display:flex; justify-content:space-between; align-items:center; }
+.map-header-bar span { font-family:"Space Mono",monospace; font-size:0.52rem; letter-spacing:0.15em; color:rgba(255,255,255,0.6); text-transform:uppercase; }
+.map-header-bar strong { font-family:"Cormorant Garamond",serif; font-size:0.95rem; font-weight:300; color:white; }
+.leaflet-map { width:100%; height:300px; }
+.map-stops-bar { display:flex; overflow-x:auto; border-top:1px solid var(--washi); }
+.map-stop { padding:0.7rem 0.9rem; border-right:1px solid var(--washi); min-width:140px; flex-shrink:0; }
+.map-stop:last-child { border-right:none; }
+.map-stop-num { width:20px; height:20px; border-radius:50%; color:white; font-family:"Space Mono",monospace; font-size:0.55rem; display:flex; align-items:center; justify-content:center; margin-bottom:0.3rem; font-weight:700; }
+.map-stop-num.home-pin { background:#e74c3c; font-size:0.8rem; }
+.map-stop-num.act-pin { background:var(--red); }
+.map-stop-time { font-family:"Space Mono",monospace; font-size:0.48rem; letter-spacing:0.08em; color:var(--gold); margin-bottom:0.15rem; }
+.map-stop-name { font-size:0.82rem; font-weight:600; color:var(--deep); line-height:1.25; }
+.map-stop-area { font-family:"Space Mono",monospace; font-size:0.46rem; color:var(--mist); margin-top:0.1rem; }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+<nav class="nav">
+  <button onclick="goto('pre-trip')">LA</button>
+  <button onclick="goto('tokyo')">Tokyo</button>
+  <button onclick="goto('kyoto')">Kyoto</button>
+  <button onclick="goto('packing')">Packing</button>
+  <button onclick="goto('culture')">Culture</button>
+  <button onclick="goto('language')">Language</button>
+  <button onclick="goto('tips')">Tips</button>
+  <button onclick="goto('costs')">Costs</button>
+  <button id="simple-toggle" onclick="toggleSimple()">Simple View</button>
+</nav>
+
+<section class="hero">
+  <p class="hero-tag">Family Trip &middot; July 2026</p>
+  <h1><em>Japan</em><br>Tokyo &amp; Kyoto</h1>
+  <div class="hero-line"></div>
+  <div class="hero-meta">
+    <div class="meta-item">Travelers<span>Mark, Linda, Katie, Brian &amp; Charlie</span></div>
+    <div class="meta-item">Dates<span>Jul 9 to Jul 24, 2026</span></div>
+    <div class="meta-item">Cities<span>LA &middot; Tokyo &middot; Kyoto</span></div>
+    <div class="meta-item">Flights<span>ZIPAIR ZG023 / ZG024</span></div>
+  </div>
+</section>
+<section class="section" id="pre-trip">
+<div class="section-header"><div class="section-num">Phase 01</div><div class="section-title"><h2>Los Angeles &amp; <em>Departure</em></h2><p class="section-subtitle">Jul 9 to 13 · West Hollywood</p></div></div>
+<div class="info-box"><p class="ib-label">Accommodation and Transport</p><p><strong>Sun Filled Duplex Apartment</strong> · 8823 Rangely Ave, West Hollywood · Jul 9 to 13</p><p><strong>Hertz Hyundai Santa Fe</strong> · Pickup Jul 9 at 8am · Return Jul 12 at 1pm · Conf L6071868982</p><p><strong>Jul 13 departure:</strong> 2x Uber to LAX at 7:30am (1x XL and 1x Regular) · Pre-book the night before</p></div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>9</strong>Thu Jul 9</div>
+    <div class="day-title"><h3>Family Arrives from Richmond</h3><p class="dsub">West Hollywood Airbnb</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">Evening</span><div class="act-content"><strong>Richmond Crew Arrives at LAX</strong><p>Pick up Mark, Linda, Katie and Brian. Drop bags at 8823 Rangely Ave. Keep dinner easy and close to home.</p></div></li>
+</ul>
+      </div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>10</strong>Fri Jul 10</div>
+    <div class="day-title"><h3>Explore WeHo and Dodgers Game</h3><p class="dsub">Charlie WFH · West Hollywood</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">Morning</span><div class="act-content"><strong>Self-Guided WeHo Explore</strong><p>The Grove and Farmers Market are a 5 minute drive. Melrose Ave murals and shops are walkable. Runyon Canyon for a hike with city views above Hollywood.</p><p class="act-ref note">Free</p></div></li>
+<li class="activity"><span class="act-time">Afternoon</span><div class="act-content"><strong>Griffith Observatory</strong><p>Panoramic views of LA and the Hollywood Sign. Drive up or Uber. Free admission to the grounds.</p><p class="act-ref note">Free entry</p></div></li>
+<li class="activity"><span class="act-time">7:10 PM</span><div class="act-content"><strong>Diamondbacks at Dodgers</strong><p>Section 17RS · Row JJ · Seats 9 to 13. Get there by 6:30pm for batting practice and a Dodger Dog. Rideshare recommended.</p><p class="act-ref booked">BOOKED · Order 8-42312059-116765492</p></div></li>
+</ul>
+      </div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>11</strong>Sat Jul 11</div>
+    <div class="day-title"><h3>Beach Day and Cinespia</h3><p class="dsub">Santa Monica · Venice · Hollywood Forever</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">Morning</span><div class="act-content"><strong>Santa Monica Beach and Pier</strong><p>Ferris wheel, ocean views, and fresh air. Rent bikes on the strand and cruise toward Venice.</p><p class="act-ref note">Free</p></div></li>
+<li class="activity"><span class="act-time">Midday</span><div class="act-content"><strong>Venice Boardwalk</strong><p>Street performers, murals, skate park, and muscle beach. Lunch at a beachside spot. Optional drive up PCH toward Malibu.</p><p class="act-ref note">Free</p></div></li>
+<li class="activity"><span class="act-time">7:15 PM</span><div class="act-content"><strong>Cinespia · Pulp Fiction · Hollywood Forever Cemetery</strong><p>Iconic outdoor movie screening. Doors open at 7:15pm. Bring blankets and BYO food and drinks.</p><p class="act-ref booked">BOOKED · $155.10 · Doors 7:15pm</p></div></li>
+</ul>
+      </div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>12</strong>Sun Jul 12</div>
+    <div class="day-title"><h3>Melrose Trading Post and Free Day</h3><p class="dsub">Last LA day · Hertz return 1pm</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">10:00 AM</span><div class="act-content"><strong>Melrose Trading Post at Fairfax High School</strong><p>Every Sunday 10am to 5pm. 260 plus vendors, vintage fashion, live music, and thousands of locals. Small entry fee. Five minutes from your place.</p><p class="act-ref note">Small entry fee</p></div></li>
+<li class="activity"><span class="act-time">1:00 PM</span><div class="act-content"><strong>Return Hertz Santa Fe</strong><p>Drop off at Beverly Hills Hertz. Confirmation L6071868982.</p><p class="act-ref booked">Hertz Return</p></div></li>
+<li class="activity"><span class="act-time">Afternoon</span><div class="act-content"><strong>Pack Up and Japan Pre-Flight Prep</strong><p>Final packing. Confirm passports and IDP. Download offline Google Maps for Tokyo and Kyoto. Install Google Translate with Japanese language pack. Pre-book 2x Uber for 7:30am.</p><p class="act-ref warn">Pre-book Ubers tonight</p></div></li>
+</ul>
+      </div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>13</strong>Mon Jul 13</div>
+    <div class="day-title"><h3>LAX to Narita · ZIPAIR ZG023</h3><p class="dsub">Departs 10:55am · Arrives 2:10pm Jul 14</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">7:30 AM</span><div class="act-content"><strong>2x Uber to LAX</strong><p>1x Uber XL and 1x Uber Regular for 5 people and luggage. Beverly Hills to LAX is about 25 to 35 minutes. Be at LAX by 8:30am.</p><p class="act-ref note">Pre-booked night before</p></div></li>
+<li class="activity"><span class="act-time">10:55 AM</span><div class="act-content"><strong>ZIPAIR ZG023 · LAX to Narita · 11h 15m</strong><p>Check-in code BS65N4. Luggage must be added in advance at zipair.net. Booking ref BUSA-24627233. Baggage limit is 66 lbs per bag. Pack to 56 lbs to leave room for souvenirs on the way home.</p><p class="act-ref booked">BOOKED · Check-in BS65N4 · Booking BUSA-24627233</p></div></li>
+<li class="activity"><span class="act-time">At Narita</span><div class="act-content"><strong>Arrive 2:10pm Jul 14 · IC Cards and WiFi</strong><p>Pick up Suica IC cards and pocket WiFi at Narita arrivals. Use 7-Eleven ATM for yen. Narita Express to Shinjuku takes about 1 hour 30 minutes.</p></div></li>
+</ul>
+    
+  </div>
+</div>
+</section>
+<div class="city-div"><div class="city-div-inner"><p class="city-div-text">Tokyo</p></div></div>
+<section class="section" id="tokyo">
+<div class="section-header"><div class="section-num">Phase 02</div><div class="section-title"><h2><em>Tokyo</em></h2><p class="section-subtitle">Jul 14 to 19 · Shinjuku Airbnb</p></div></div>
+<div class="info-box"><p class="ib-label">Base Camp</p><p><strong>3LDK Apartment · Shinjuku City, Okubo</strong> · 2-chome-1-8 Okubo, Tokyo</p><p>Check-in after 3:00 PM on Tue Jul 14 · Checkout by 10:00 AM on Sun Jul 19</p><p>Hosted by Yoshiko · Luggage storage available if arriving before 3pm</p></div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>14</strong>Tue Jul 14</div>
+    <div class="day-title"><h3>Arrival Day</h3><p class="dsub">Shinjuku settle in</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">After 3 PM</span><div class="act-content"><strong>Check In · Okubo Shinjuku</strong><p>Narita Express to Shinjuku station takes about 1 hour 30 minutes. The apartment is a 5 minute walk. Push through the tiredness and stay up until at least 10pm to reset your body clock.</p></div></li>
+<li class="activity"><span class="act-time">Evening</span><div class="act-content"><strong>Shinjuku Explore</strong><p>Walk through Kabukicho, the neon-lit entertainment district. Cross the bridge to Golden Gai for a preview. Pick up snacks at the 7-Eleven downstairs or nearby and settle in.</p></div></li>
+</ul>
+    <div class="food-section"><button class="food-toggle-btn" onclick="toggleFood('food_90a242', this)"><span>Where to Eat</span><span class="ftb-arrow">&#9662;</span></button><div class="food-section-inner" id="food_90a242"><div style="height:0.6rem;"></div><div class="food-grid"><div class="food-card"><p class="fc-meal">Dinner</p><strong>Omoide Yokocho (Memory Lane)</strong><p>Tiny alley near Shinjuku west exit packed with yakitori stalls belching smoke. Iconic, cheap, and atmospheric. Order chicken skewers and draft beer. The ultimate first night in Tokyo.</p><p class="fc-note">Walk-in · Cash only</p></div>
+<div class="food-card"><p class="fc-meal">Late Night</p><strong>Isomaru Suisan</strong><p>Lively seafood izakaya in Shinjuku. Open late, great grilled fish and cold beer. Good for a second stop after Memory Lane.</p><p class="fc-note">Walk-in · Open late</p></div>
+</div></div></div>
+
+  
+<button class="map-toggle-btn" onclick="toggleMap('map_jul14', this)">
+  <span>Show Day Map</span>
+  <span class="mtb-arrow">&#9662;</span>
+</button>
+<div class="day-map-wrap" id="map_jul14-wrap">
+  <div class="map-header-bar">
+    <strong>Tue Jul 14</strong>
+    <span>Narita to Shinjuku</span>
+  </div>
+  <div class="leaflet-map" id="map_jul14"></div>
+  <div class="map-stops-bar"><div class="map-stop">
+      <div class="map-stop-num home-pin">&#x2302;</div>
+      <div class="map-stop-time">Home Base</div>
+      <div class="map-stop-name">Shinjuku Airbnb</div>
+      <div class="map-stop-area">Okubo, Shinjuku</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">1</div>
+      <div class="map-stop-time">Arrival</div>
+      <div class="map-stop-name">Narita Airport</div>
+      <div class="map-stop-area">Chiba</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">2</div>
+      <div class="map-stop-time">After 3pm</div>
+      <div class="map-stop-name">Shinjuku Check-In</div>
+      <div class="map-stop-area">Okubo</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">3</div>
+      <div class="map-stop-time">Evening</div>
+      <div class="map-stop-name">Omoide Yokocho</div>
+      <div class="map-stop-area">Shinjuku West Exit</div>
+    </div></div>
+</div>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>15</strong>Wed Jul 15</div>
+    <div class="day-title"><h3>E-Bike Tour · Sushi Class · Shibuya Crossing</h3><p class="dsub">Central Tokyo by bike then sushi in Meguro</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">10:00 AM</span><div class="act-content"><strong>Tokyo 3-Hour E-Bike Tour · City Highlights</strong><p>3 hours from Tsukiji through Ginza, Imperial Palace, Tokyo Station, and Nihonbashi with an English-speaking guide. Done by 1pm.</p><p class="act-ref booked">BOOKED · Conf 1769910309 · Ref 1387317069</p></div></li>
+<li class="activity"><span class="act-time">2:00 PM</span><div class="act-content"><strong>Sushi Making Class · Kaminarimon · Asakusa</strong><p>Learn to make authentic Japanese sushi with a hands-on English-taught class. Meeting point: 2-chome-17-9 Kaminarimon, Taito City, Tokyo.</p><p class="act-ref booked">BOOKED · $292.95 total · Thu Jul 16 · 2pm · Kaminarimon Taito City</p></div></li>
+<li class="activity"><span class="act-time">Sunset</span><div class="act-content"><strong>Shibuya Crossing and Shibuya Sky</strong><p>Head to the famous scramble crossing at rush hour. Go up to Shibuya Sky observation deck for the iconic overhead view.</p></div></li>
+</ul>
+    <div class="food-section"><button class="food-toggle-btn" onclick="toggleFood('food_90a242', this)"><span>Where to Eat</span><span class="ftb-arrow">&#9662;</span></button><div class="food-section-inner" id="food_90a242"><div style="height:0.6rem;"></div><div class="food-grid"><div class="food-card"><p class="fc-meal">Lunch</p><strong>Tsukiji Outer Market</strong><p>You finish the bike tour in the Tsukiji area. Grab fresh sushi, tamagoyaki, and grilled scallops from the outdoor stalls before heading to the sushi class.</p><p class="fc-note">Walk-in · Cash</p></div>
+<div class="food-card"><p class="fc-meal">Dinner</p><strong>Uobei Sushi Shibuya</strong><p>Conveyor belt sushi with a tablet ordering system and bullet delivery. Fun, fast, and delicious. Perfect for a group in Shibuya.</p><p class="fc-note">Walk-in · Usually quick</p></div>
+</div></div></div>
+
+  
+<button class="map-toggle-btn" onclick="toggleMap('map_jul15', this)">
+  <span>Show Day Map</span>
+  <span class="mtb-arrow">&#9662;</span>
+</button>
+<div class="day-map-wrap" id="map_jul15-wrap">
+  <div class="map-header-bar">
+    <strong>Wed Jul 15</strong>
+    <span>Tsukiji to Shibuya</span>
+  </div>
+  <div class="leaflet-map" id="map_jul15"></div>
+  <div class="map-stops-bar"><div class="map-stop">
+      <div class="map-stop-num home-pin">&#x2302;</div>
+      <div class="map-stop-time">Home Base</div>
+      <div class="map-stop-name">Shinjuku Airbnb</div>
+      <div class="map-stop-area">Okubo, Shinjuku</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">1</div>
+      <div class="map-stop-time">10:00 AM</div>
+      <div class="map-stop-name">E-Bike Tour Start · Tsukiji</div>
+      <div class="map-stop-area">Tsukiji</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">2</div>
+      <div class="map-stop-time">2:00 PM</div>
+      <div class="map-stop-name">Sushi Making Class · Meguro</div>
+      <div class="map-stop-area">Kaminarimon</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">3</div>
+      <div class="map-stop-time">Sunset</div>
+      <div class="map-stop-name">Shibuya Crossing</div>
+      <div class="map-stop-area">Shibuya</div>
+    </div></div>
+</div>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>16</strong>Thu Jul 16</div>
+    <div class="day-title"><h3>Go-Kart · Sushi Class · Senso-ji</h3><p class="dsub">Shibuya then Asakusa</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">10:00 AM</span><div class="act-content"><strong>Official Street Go-Kart · Shibuya Crossing</strong><p>Drive go-karts through the streets of Shibuya including the Scramble Crossing, Harajuku, and Omotesando. H-S Course, 1 hour. Everyone needs an IDP from AAA.</p><p class="act-ref booked">BOOKED · Ref BR-1391910473 · Need IDP</p></div></li>
+<li class="activity"><span class="act-time">2:00 PM</span><div class="act-content"><strong>Sushi Making Class · Kaminarimon</strong><p>Roll and authentic Japanese sushi making class. English instructor. Gluten-free menu available. Meeting point: 2-chome-17-9 Kaminarimon, Taito City.</p><p class="act-ref booked">BOOKED · Conf included · 2pm · Kaminarimon Taito City</p></div></li>
+<li class="activity"><span class="act-time">Late Afternoon</span><div class="act-content"><strong>Senso-ji Temple and Nakamise Street</strong><p>Walk through Kaminarimon (Thunder Gate) and down Nakamise market street. Best in late afternoon light. You are already in Asakusa from the sushi class.</p><p class="act-ref note">Free entry</p></div></li>
+<li class="activity"><span class="act-time">Evening</span><div class="act-content"><strong>Sumida River Walk</strong><p>Stroll along the Sumida River. Tokyo Skytree glows against the sky at dusk. The golden sculpture atop the Asahi Beer building is unmissable.</p></div></li>
+</ul>
+    <div class="food-section"><button class="food-toggle-btn" onclick="toggleFood('food_90a242', this)"><span>Where to Eat</span><span class="ftb-arrow">&#9662;</span></button><div class="food-section-inner" id="food_90a242"><div style="height:0.6rem;"></div><div class="food-grid"><div class="food-card"><p class="fc-meal">Dinner</p><strong>Asakusa Imahan</strong><p>Classic Asakusa shabu-shabu and sukiyaki restaurant. Warm, traditional setting and excellent beef. A step up from a regular dinner.</p><p class="fc-note">Reservations recommended</p></div>
+<div class="food-card"><p class="fc-meal">Dinner Alt</p><strong>Sometaro</strong><p>Famous okonomiyaki restaurant in Asakusa. Cook your own savory pancakes at the table. Casual, fun, and great for a group.</p><p class="fc-note">Walk-in friendly</p></div>
+</div></div></div>
+
+  
+<button class="map-toggle-btn" onclick="toggleMap('map_jul16', this)">
+  <span>Show Day Map</span>
+  <span class="mtb-arrow">&#9662;</span>
+</button>
+<div class="day-map-wrap" id="map_jul16-wrap">
+  <div class="map-header-bar">
+    <strong>Thu Jul 16</strong>
+    <span>Shibuya to Asakusa</span>
+  </div>
+  <div class="leaflet-map" id="map_jul16"></div>
+  <div class="map-stops-bar"><div class="map-stop">
+      <div class="map-stop-num home-pin">&#x2302;</div>
+      <div class="map-stop-time">Home Base</div>
+      <div class="map-stop-name">Shinjuku Airbnb</div>
+      <div class="map-stop-area">Okubo, Shinjuku</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">1</div>
+      <div class="map-stop-time">10:00 AM</div>
+      <div class="map-stop-name">Go-Kart · Shibuya Crossing</div>
+      <div class="map-stop-area">Shibuya</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">2</div>
+      <div class="map-stop-time">2:00 PM</div>
+      <div class="map-stop-name">Sushi Making Class</div>
+      <div class="map-stop-area">Kaminarimon, Asakusa</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">3</div>
+      <div class="map-stop-time">Late Afternoon</div>
+      <div class="map-stop-name">Senso-ji Temple</div>
+      <div class="map-stop-area">Asakusa</div>
+    </div></div>
+</div>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>17</strong>Fri Jul 17</div>
+    <div class="day-title"><h3>Tsukiji · Ginza · teamLab Planets</h3><p class="dsub">Market breakfast then digital art</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">8:00 AM</span><div class="act-content"><strong>Tsukiji Outer Market Breakfast</strong><p>Get there by 8am for fresh sushi, tamagoyaki, and seafood skewers. The grilled scallops and tuna skewers are not to be missed.</p><p class="act-ref note">Market Breakfast · Cash</p></div></li>
+<li class="activity"><span class="act-time">Midday</span><div class="act-content"><strong>Ginza Stroll</strong><p>Tokyo's luxury shopping district. Pop into Itoya stationery on Chuo-dori (8 floors, incredible gifts for everyone). Window shop the flagship stores.</p></div></li>
+<li class="activity"><span class="act-time">2:00 PM</span><div class="act-content"><strong>teamLab Planets TOKYO · Toyosu</strong><p>Immersive digital art with rooms of infinite light, floating flowers, and water up to your knees. Entry window 14:00 to 14:30. Allow up to 30 minutes to be admitted. You will get wet from the knees down so wear accordingly.</p><p class="act-ref booked">BOOKED · Inquiry 5a55269f4d1e7333a6 · QR code on teamlabplanets.dmm.com day-of</p></div></li>
+</ul>
+    <div class="food-section"><button class="food-toggle-btn" onclick="toggleFood('food_90a242', this)"><span>Where to Eat</span><span class="ftb-arrow">&#9662;</span></button><div class="food-section-inner" id="food_90a242"><div style="height:0.6rem;"></div><div class="food-grid"><div class="food-card"><p class="fc-meal">Lunch</p><strong>Ginza Bairin</strong><p>Legendary tonkatsu restaurant in Ginza. The original location. Crispy pork cutlets with rice, miso soup, and cabbage. A Ginza institution since 1927.</p><p class="fc-note">Walk-in · Expect a short wait</p></div>
+<div class="food-card"><p class="fc-meal">Dinner</p><strong>Tableaux</strong><p>European bistro in Daikanyama. Great for a relaxed evening after a big day of art and walking.</p><p class="fc-note">Reservations recommended</p></div>
+</div></div></div>
+
+  
+<button class="map-toggle-btn" onclick="toggleMap('map_jul17', this)">
+  <span>Show Day Map</span>
+  <span class="mtb-arrow">&#9662;</span>
+</button>
+<div class="day-map-wrap" id="map_jul17-wrap">
+  <div class="map-header-bar">
+    <strong>Fri Jul 17</strong>
+    <span>Tsukiji to Toyosu</span>
+  </div>
+  <div class="leaflet-map" id="map_jul17"></div>
+  <div class="map-stops-bar"><div class="map-stop">
+      <div class="map-stop-num home-pin">&#x2302;</div>
+      <div class="map-stop-time">Home Base</div>
+      <div class="map-stop-name">Shinjuku Airbnb</div>
+      <div class="map-stop-area">Okubo, Shinjuku</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">1</div>
+      <div class="map-stop-time">8:00 AM</div>
+      <div class="map-stop-name">Tsukiji Outer Market</div>
+      <div class="map-stop-area">Tsukiji</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">2</div>
+      <div class="map-stop-time">Midday</div>
+      <div class="map-stop-name">Ginza Stroll</div>
+      <div class="map-stop-area">Ginza</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">3</div>
+      <div class="map-stop-time">2:00 PM</div>
+      <div class="map-stop-name">teamLab Planets · Toyosu</div>
+      <div class="map-stop-area">Toyosu</div>
+    </div></div>
+</div>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>18</strong>Sat Jul 18</div>
+    <div class="day-title"><h3>Ueno · Sumo Show · Golden Gai</h3><p class="dsub">Museums, wrestling, tiny bars</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">Morning</span><div class="act-content"><strong>Ueno Park and Tokyo National Museum</strong><p>World's largest collection of Japanese art. Even a walk through the park past the temple and zoo is lovely. Great spot for people-watching.</p><p class="act-ref note">Free to enter park</p></div></li>
+<li class="activity"><span class="act-time">3:00 PM</span><div class="act-content"><strong>Tokyo Shinjuku Sumo Show and Experience with Photo</strong><p>Full sumo demonstration and photo with the wrestlers. 1 hour 30 minutes. Right in Shinjuku near the apartment.</p><p class="act-ref booked">BOOKED · Conf 1775288901 · Ref 1392770019</p></div></li>
+<li class="activity"><span class="act-time">Evening</span><div class="act-content"><strong>Golden Gai</strong><p>A cluster of Shinjuku alleys with 200 plus micro-bars, each fitting about 8 people. The soul of old Tokyo nightlife. Wander and pick a bar that catches your eye.</p></div></li>
+</ul>
+    <div class="food-section"><button class="food-toggle-btn" onclick="toggleFood('food_90a242', this)"><span>Where to Eat</span><span class="ftb-arrow">&#9662;</span></button><div class="food-section-inner" id="food_90a242"><div style="height:0.6rem;"></div><div class="food-grid"><div class="food-card"><p class="fc-meal">Lunch</p><strong>Ueno Yabu Soba</strong><p>Historic soba restaurant near Ueno Park. Handmade buckwheat noodles in a beautiful old building. Order the cold zaru soba.</p><p class="fc-note">Walk-in · Arrive early</p></div>
+<div class="food-card"><p class="fc-meal">Pre-Sumo Snack</p><strong>Ameyoko Market</strong><p>Lively outdoor market street under the train tracks near Ueno. Street food, fresh fish, nuts, and snacks. Great pre-sumo energy.</p><p class="fc-note">Walk-in · Cash</p></div>
+<div class="food-card"><p class="fc-meal">Dinner</p><strong>Shinjuku Omoide Yokocho</strong><p>Back to Memory Lane for the final Tokyo night. Order different skewers than the first night and soak in the atmosphere one last time.</p><p class="fc-note">Walk-in · Cash</p></div>
+<div class="food-card"><p class="fc-meal">Drinks</p><strong>Golden Gai</strong><p>Pick a bar from the outside by the vibe and the look of the owner. Each bar has a different personality. Most serve whisky, beer, and whatever the bartender loves.</p><p class="fc-note">Cash · No cover charge</p></div>
+</div></div></div>
+
+  
+<button class="map-toggle-btn" onclick="toggleMap('map_jul18', this)">
+  <span>Show Day Map</span>
+  <span class="mtb-arrow">&#9662;</span>
+</button>
+<div class="day-map-wrap" id="map_jul18-wrap">
+  <div class="map-header-bar">
+    <strong>Sat Jul 18</strong>
+    <span>Ueno to Shinjuku</span>
+  </div>
+  <div class="leaflet-map" id="map_jul18"></div>
+  <div class="map-stops-bar"><div class="map-stop">
+      <div class="map-stop-num home-pin">&#x2302;</div>
+      <div class="map-stop-time">Home Base</div>
+      <div class="map-stop-name">Shinjuku Airbnb</div>
+      <div class="map-stop-area">Okubo, Shinjuku</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">1</div>
+      <div class="map-stop-time">Morning</div>
+      <div class="map-stop-name">Ueno Park and Museum</div>
+      <div class="map-stop-area">Ueno</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">2</div>
+      <div class="map-stop-time">3:00 PM</div>
+      <div class="map-stop-name">Sumo Show · Shinjuku</div>
+      <div class="map-stop-area">Shinjuku</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">3</div>
+      <div class="map-stop-time">Evening</div>
+      <div class="map-stop-name">Golden Gai</div>
+      <div class="map-stop-area">Shinjuku</div>
+    </div></div>
+</div>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>19</strong>Sun Jul 19</div>
+    <div class="day-title"><h3>Meiji Shrine · Harajuku · Checkout to Kyoto</h3><p class="dsub">Last Tokyo day then shinkansen</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">Morning</span><div class="act-content"><strong>Meiji Jingu Shrine</strong><p>Forested Shinto shrine tucked beside Harajuku. Calm and towering torii gate. Go early before the crowds. Write a wish on an ema wooden plaque.</p><p class="act-ref note">Free</p></div></li>
+<li class="activity"><span class="act-time">Midday</span><div class="act-content"><strong>Takeshita Street and Omotesando</strong><p>Walk through the wild fashion chaos of Takeshita Dori. Crepe from Marion Crepes is essential. Then stroll the elegant Omotesando avenue for contrast.</p></div></li>
+<li class="activity"><span class="act-time">Afternoon</span><div class="act-content"><strong>Checkout and Shinkansen to Kyoto</strong><p>Checkout by 10am, bags to Shinjuku Station coin lockers. Tokaido Shinkansen from Tokyo Station to Kyoto is about 2 hours 15 minutes. Sit on the right side heading west for Mt. Fuji views on clear days. Book tickets from June 19 at jr-central.co.jp.</p><p class="act-ref warn">Checkout by 10am · Book shinkansen from Jun 19</p></div></li>
+</ul>
+    <div class="food-section"><button class="food-toggle-btn" onclick="toggleFood('food_90a242', this)"><span>Where to Eat</span><span class="ftb-arrow">&#9662;</span></button><div class="food-section-inner" id="food_90a242"><div style="height:0.6rem;"></div><div class="food-grid"><div class="food-card"><p class="fc-meal">Brunch</p><strong>Harajuku Gyoza Lou</strong><p>Famous gyoza spot near Harajuku. Crispy pan-fried dumplings and cold beer. Always a line but it moves fast.</p><p class="fc-note">Walk-in · Cash</p></div>
+<div class="food-card"><p class="fc-meal">Train Bento</p><strong>Tokyo Station Basement</strong><p>Before boarding the shinkansen, grab an ekiben (train bento box) from the incredible basement food hall at Tokyo Station. A proper Japanese ritual.</p><p class="fc-note">Cash and card</p></div>
+</div></div></div>
+
+  </div>
+</div>
+</section>
+<div class="city-div"><div class="city-div-inner"><p class="city-div-text">Kyoto</p></div></div>
+<section class="section" id="kyoto">
+<div class="section-header"><div class="section-num">Phase 03</div><div class="section-title"><h2><em>Kyoto</em></h2><p class="section-subtitle">Jul 19 to 22 · Kyotofish-Nishiki Machiya</p></div></div>
+<div class="info-box"><p class="ib-label">Kyoto Accommodation</p><p><strong>Kyotofish-Nishiki · Geisha District Private Machiya</strong></p><p>5-chome-325 Miyagawasuji, Higashiyama Ward, Kyoto</p><p>Check-in after 4:00 PM on Sun Jul 19 · Checkout by 10:00 AM on Wed Jul 22</p><p>Traditional machiya townhouse · hot tub · 3 bedrooms · 3 bathrooms · Hosted by Karen (Kyotofish Superhost)</p></div>
+<div class="gion-box">
+  <p class="gion-label">You are arriving during one of Japan's greatest festivals</p>
+  <h3>Gion Matsuri &middot; A Once-in-a-Lifetime Experience</h3>
+  <p>Gion Matsuri is over 1,100 years old and is considered one of the three greatest festivals in all of Japan. It takes place throughout the entire month of July in Kyoto, but the most magical nights are the Yoiyama evenings, when the streets of downtown Kyoto close to traffic and transform into a sprawling open-air festival unlike anything else in the world.</p>
+  <br>
+  <p>You are arriving during peak Yoiyama. Every evening you are in Kyoto, the streets around Gion and Shijo fill with thousands of locals dressed in colorful yukata robes, enormous wooden floats weighing up to 12 tons are illuminated by lanterns along the narrow streets, and food stalls line every corner selling yakitori, takoyaki, cold beer, and kakigori shaved ice. The energy is electric, the visuals are breathtaking, and the fact that your machiya sits right in the heart of the Geisha District means you step outside and are immediately in the middle of it all.</p>
+  <br>
+  <p>The main float parade (Yamaboko Junko) happens on July 17 and July 24. You miss the parade but you get the Yoiyama nights, which locals will tell you is actually the better experience. You can walk right up to the floats, touch the intricate hand-woven tapestries, and feel the heat of the lanterns up close. There are no barriers, no assigned seats. Just you, the floats, and one of the oldest living traditions in Japan.</p>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>19</strong>Sun Jul 19</div>
+    <div class="day-title"><h3>Arrive Kyoto · First Yoiyama Night</h3><p class="dsub">Check in at 4pm · Gion Matsuri begins</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">Afternoon</span><div class="act-content"><strong>Shinkansen Tokyo to Kyoto · 2h 15m</strong><p>Tokaido Shinkansen from Tokyo Station. Get an ekiben from the station basement before boarding. Sit on the right side heading west for Mt. Fuji views.</p><p class="act-ref warn">Book from Jun 19 at jr-central.co.jp</p></div></li>
+<li class="activity"><span class="act-time">4:00 PM</span><div class="act-content"><strong>Check In · Kyotofish-Nishiki Machiya</strong><p>The Geisha District and Ninenzaka cobblestone streets are steps from the front door. Drop bags, freshen up, and step outside.</p><p class="act-ref note">Check-in after 4pm</p></div></li>
+<li class="activity"><span class="act-time">Evening</span><div class="act-content"><strong>Gion Matsuri · First Yoiyama Night</strong><p>Walk out the front door and into the festival. The streets around Shijo and Karasuma fill with lantern-lit floats, food stalls, and thousands of locals in yukata. Grab yakitori and cold beer and wander. This is your welcome to Kyoto.</p><p class="act-ref note">Free · Streets close to traffic at sunset</p></div></li>
+</ul>
+    <div class="food-section"><button class="food-toggle-btn" onclick="toggleFood('food_90a242', this)"><span>Where to Eat</span><span class="ftb-arrow">&#9662;</span></button><div class="food-section-inner" id="food_90a242"><div style="height:0.6rem;"></div><div class="food-grid"><div class="food-card"><p class="fc-meal">Dinner</p><strong>Gion Matsuri Street Food</strong><p>Tonight is all about the festival stalls. Yakitori, takoyaki, grilled corn, kakigori shaved ice, and cold Kirin from plastic cups. Walk and eat your way through the lantern-lit streets.</p><p class="fc-note">Cash only · Very affordable</p></div>
+<div class="food-card"><p class="fc-meal">Dinner Alt</p><strong>Gion Kappa</strong><p>Casual Kyoto-style izakaya in Gion if you want a sit-down option. Excellent tofu dishes, grilled fish, and local sake.</p><p class="fc-note">Reservations recommended in festival season</p></div>
+</div></div></div>
+
+  </div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>20</strong>Mon Jul 20</div>
+    <div class="day-title"><h3>Kyoto E-Bike · Geisha Show · Yoiyama Night</h3><p class="dsub">Hidden Kyoto by bike then a geisha performance</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">12:30 PM</span><div class="act-content"><strong>Hidden Kyoto E-Biking Tour</strong><p>3 hours 45 minutes through hidden backstreets, temples, and shrines with a local English-speaking guide. Covers parts of the city you would never find on your own.</p><p class="act-ref booked">BOOKED · Mon Jul 20 · 12:30pm</p></div></li>
+<li class="activity"><span class="act-time">4:00 PM</span><div class="act-content"><strong>1 Hour Geisha Show in Kyoto</strong><p>Traditional geisha performance, 1 hour. One of the most intimate and authentic cultural experiences available to visitors.</p><p class="act-ref booked">BOOKED · Mon Jul 20 · 4:00pm</p></div></li>
+<li class="activity"><span class="act-time">Evening</span><div class="act-content"><strong>Gion Matsuri · Yoiyama Night 2</strong><p>The festival streets come alive again tonight. The floats are even more atmospheric in the evening as the lanterns glow brighter after dark. Wander toward Shijo and Karasuma for the densest concentration of floats.</p><p class="act-ref note">Free</p></div></li>
+</ul>
+    <div class="food-section"><button class="food-toggle-btn" onclick="toggleFood('food_90a242', this)"><span>Where to Eat</span><span class="ftb-arrow">&#9662;</span></button><div class="food-section-inner" id="food_90a242"><div style="height:0.6rem;"></div><div class="food-grid"><div class="food-card"><p class="fc-meal">Lunch</p><strong>Nishiki Market</strong><p>The best street food in Kyoto. A 400-year-old covered arcade with pickled vegetables, fresh mochi, grilled skewers, and tofu donuts. Walk and graze.</p><p class="fc-note">Cash · Walk-in</p></div>
+<div class="food-card"><p class="fc-meal">Post-Geisha Dinner</p><strong>Kikunoi Roan</strong><p>The casual branch of a 3-Michelin-star kaiseki restaurant. Beautifully presented Kyoto cuisine at a more accessible price. Book in advance at tableall.com.</p><p class="fc-note">Book ahead · Gion location</p></div>
+<div class="food-card"><p class="fc-meal">Dinner Alt</p><strong>Yuka Riverside Dining</strong><p>In summer, Kyoto restaurants extend wooden platforms over the Kamo River. Eating above the water at night during Gion Matsuri is one of the great Kyoto experiences.</p><p class="fc-note">Book ahead · July fills fast</p></div>
+</div></div></div>
+
+  
+<button class="map-toggle-btn" onclick="toggleMap('map_jul20', this)">
+  <span>Show Day Map</span>
+  <span class="mtb-arrow">&#9662;</span>
+</button>
+<div class="day-map-wrap" id="map_jul20-wrap">
+  <div class="map-header-bar">
+    <strong>Mon Jul 20</strong>
+    <span>Hidden Kyoto and Gion</span>
+  </div>
+  <div class="leaflet-map" id="map_jul20"></div>
+  <div class="map-stops-bar"><div class="map-stop">
+      <div class="map-stop-num home-pin">&#x2302;</div>
+      <div class="map-stop-time">Home Base</div>
+      <div class="map-stop-name">Kyotofish-Nishiki Machiya</div>
+      <div class="map-stop-area">Higashiyama, Kyoto</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">1</div>
+      <div class="map-stop-time">12:30 PM</div>
+      <div class="map-stop-name">Kyoto E-Bike Tour Start</div>
+      <div class="map-stop-area">Nishiki area</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">2</div>
+      <div class="map-stop-time">4:00 PM</div>
+      <div class="map-stop-name">Geisha Show</div>
+      <div class="map-stop-area">Gion</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">3</div>
+      <div class="map-stop-time">Evening</div>
+      <div class="map-stop-name">Gion Matsuri · Yoiyama Night</div>
+      <div class="map-stop-area">Shijo · Gion</div>
+    </div></div>
+</div>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>21</strong>Tue Jul 21</div>
+    <div class="day-title"><h3>Arashiyama Bamboo · Fushimi Inari · Yoiyama Night</h3><p class="dsub">Bamboo at dawn then thousand torii gates</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">6:30 AM</span><div class="act-content"><strong>Arashiyama Bamboo Grove</strong><p>Before 8am the grove is nearly empty and completely ethereal. By 10am it is packed with tour groups. Cross the Togetsukyo Bridge and rent a rowboat on the Oi River if the group is up for it.</p><p class="act-ref note">Free · Go before 8am</p></div></li>
+<li class="activity"><span class="act-time">8:30 AM</span><div class="act-content"><strong>Tenryu-ji Zen Garden</strong><p>UNESCO listed. Beautiful pond garden right next to Arashiyama. One of the finest Zen gardens in Japan.</p><p class="act-ref note">Small entry fee</p></div></li>
+<li class="activity"><span class="act-time">Late Afternoon</span><div class="act-content"><strong>Fushimi Inari Taisha</strong><p>Thousands of vermillion torii gates winding up Mt. Inari. Hike the full loop (2 to 3 hours) or just to the first major split (about 45 minutes) for the most iconic dense-gate section. Late afternoon light is magical. Free and always open.</p><p class="act-ref note">Free · Always open</p></div></li>
+<li class="activity"><span class="act-time">Evening</span><div class="act-content"><strong>Gion Matsuri · Yoiyama Night 3 (Final Night)</strong><p>This is the biggest Yoiyama night before the second parade on July 24. The streets are at their most alive. Dress up if you want to, rent a yukata near Gion. Walk among the massive illuminated floats and feel the full weight of this thousand-year tradition.</p><p class="act-ref note">Free · The biggest festival night of your stay</p></div></li>
+</ul>
+    <div class="food-section"><button class="food-toggle-btn" onclick="toggleFood('food_90a242', this)"><span>Where to Eat</span><span class="ftb-arrow">&#9662;</span></button><div class="food-section-inner" id="food_90a242"><div style="height:0.6rem;"></div><div class="food-grid"><div class="food-card"><p class="fc-meal">Breakfast</p><strong>Arashiyama Yoshimura</strong><p>Soba and tofu dishes with gorgeous views over the Oi River and Togetsukyo Bridge. Right in Arashiyama after the bamboo grove.</p><p class="fc-note">Walk-in · Opens 11am, arrive at opening</p></div>
+<div class="food-card"><p class="fc-meal">Lunch</p><strong>Arashiyama Street Food</strong><p>The main street leading to the bamboo grove has excellent street food. Matcha soft serve, sesame dango, and fresh yudofu tofu.</p><p class="fc-note">Walk-in · Cash</p></div>
+<div class="food-card"><p class="fc-meal">Dinner</p><strong>Gion Matsuri Street Stalls</strong><p>Tonight is the biggest Yoiyama night. Eat from the stalls, drink cold beer, and wander. Save the sit-down dinner for tomorrow.</p><p class="fc-note">Cash · Festival stalls</p></div>
+<div class="food-card"><p class="fc-meal">Dinner Alt</p><strong>Gion Nanba</strong><p>Classic Kyoto kaiseki in the heart of Gion. Book well in advance for July.</p><p class="fc-note">Book ahead</p></div>
+</div></div></div>
+
+  
+<button class="map-toggle-btn" onclick="toggleMap('map_jul21', this)">
+  <span>Show Day Map</span>
+  <span class="mtb-arrow">&#9662;</span>
+</button>
+<div class="day-map-wrap" id="map_jul21-wrap">
+  <div class="map-header-bar">
+    <strong>Tue Jul 21</strong>
+    <span>Arashiyama to Fushimi</span>
+  </div>
+  <div class="leaflet-map" id="map_jul21"></div>
+  <div class="map-stops-bar"><div class="map-stop">
+      <div class="map-stop-num home-pin">&#x2302;</div>
+      <div class="map-stop-time">Home Base</div>
+      <div class="map-stop-name">Kyotofish-Nishiki Machiya</div>
+      <div class="map-stop-area">Higashiyama, Kyoto</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">1</div>
+      <div class="map-stop-time">6:30 AM</div>
+      <div class="map-stop-name">Arashiyama Bamboo Grove</div>
+      <div class="map-stop-area">Arashiyama</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">2</div>
+      <div class="map-stop-time">Late Afternoon</div>
+      <div class="map-stop-name">Fushimi Inari Taisha</div>
+      <div class="map-stop-area">Fushimi</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">3</div>
+      <div class="map-stop-time">Evening</div>
+      <div class="map-stop-name">Gion Matsuri · Biggest Yoiyama Night</div>
+      <div class="map-stop-area">Shijo · Gion</div>
+    </div></div>
+</div>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>22</strong>Wed Jul 22</div>
+    <div class="day-title"><h3>Kinkaku-ji · Nishiki Market · Depart to Narita</h3><p class="dsub">Checkout 10am then shinkansen east</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">By 10:00 AM</span><div class="act-content"><strong>Checkout Kyotofish-Nishiki</strong><p>Store bags at Kyoto Station coin lockers while you explore the city one last time.</p><p class="act-ref warn">Checkout by 10am</p></div></li>
+<li class="activity"><span class="act-time">Morning</span><div class="act-content"><strong>Kinkaku-ji (Golden Pavilion) and Ryoan-ji</strong><p>Gold-leaf Zen temple reflected on its still pond. Go early when it opens at 9am. Then Ryoan-ji rock garden next door for a meditative counterpoint.</p><p class="act-ref note">Small entry fee · UNESCO</p></div></li>
+<li class="activity"><span class="act-time">Midday</span><div class="act-content"><strong>Nishiki Market and Philosopher's Path</strong><p>One last walk through the 400-year-old covered market. Then the 2km Philosopher's Path canal walk from Ginkaku-ji south to Nanzen-ji, a major Zen complex with a dramatic brick aqueduct.</p></div></li>
+<li class="activity"><span class="act-time">Evening</span><div class="act-content"><strong>Shinkansen to Narita · Check In Hotel</strong><p>Board the shinkansen from Kyoto Station toward Tokyo, continuing to the Narita area. Check into Narita Tobu Hotel Airport.</p><p class="act-ref booked">BOOKED · Narita Tobu · Expedia 73449402743268 · Book shinkansen from Jun 22</p></div></li>
+</ul>
+    <div class="food-section"><button class="food-toggle-btn" onclick="toggleFood('food_90a242', this)"><span>Where to Eat</span><span class="ftb-arrow">&#9662;</span></button><div class="food-section-inner" id="food_90a242"><div style="height:0.6rem;"></div><div class="food-grid"><div class="food-card"><p class="fc-meal">Breakfast</p><strong>Kyoto Station Basement</strong><p>The basement food hall at Kyoto Station is exceptional. Grab breakfast and pack snacks for the shinkansen. Great place to pick up wagashi sweets as gifts.</p><p class="fc-note">Cash and card</p></div>
+<div class="food-card"><p class="fc-meal">Last Kyoto Lunch</p><strong>Honke Owariya</strong><p>Kyoto's oldest soba restaurant, open since 1465. A bowl of cold soba here is one of the most historically significant meals you can have in Japan.</p><p class="fc-note">Walk-in · Arrive at opening</p></div>
+</div></div></div>
+
+  
+<button class="map-toggle-btn" onclick="toggleMap('map_jul22', this)">
+  <span>Show Day Map</span>
+  <span class="mtb-arrow">&#9662;</span>
+</button>
+<div class="day-map-wrap" id="map_jul22-wrap">
+  <div class="map-header-bar">
+    <strong>Wed Jul 22</strong>
+    <span>Kinkaku-ji to Philosopher's Path</span>
+  </div>
+  <div class="leaflet-map" id="map_jul22"></div>
+  <div class="map-stops-bar"><div class="map-stop">
+      <div class="map-stop-num home-pin">&#x2302;</div>
+      <div class="map-stop-time">Home Base</div>
+      <div class="map-stop-name">Kyotofish-Nishiki Machiya</div>
+      <div class="map-stop-area">Higashiyama, Kyoto</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">1</div>
+      <div class="map-stop-time">9:00 AM</div>
+      <div class="map-stop-name">Kinkaku-ji and Ryoan-ji</div>
+      <div class="map-stop-area">Northwest Kyoto</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">2</div>
+      <div class="map-stop-time">Midday</div>
+      <div class="map-stop-name">Nishiki Market</div>
+      <div class="map-stop-area">Central Kyoto</div>
+    </div><div class="map-stop">
+      <div class="map-stop-num act-pin">3</div>
+      <div class="map-stop-time">Afternoon</div>
+      <div class="map-stop-name">Philosopher's Path and Nanzen-ji</div>
+      <div class="map-stop-area">Higashiyama</div>
+    </div></div>
+</div>
+</div>
+</div>
+</section>
+<div class="city-div"><div class="city-div-inner"><p class="city-div-text" style="font-size:1.1rem;letter-spacing:0.3em;">Fly Home</p></div></div>
+<section class="section" id="departure">
+<div class="section-header"><div class="section-num">Phase 04</div><div class="section-title"><h2>Narita &amp; <em>Home</em></h2><p class="section-subtitle">Jul 23 · ZIPAIR ZG024</p></div></div>
+<div class="info-box"><p class="ib-label">Narita Hotel</p><p><strong>Narita Tobu Hotel Airport</strong> · 320-1 Tokko, Narita, Chiba-ken</p><p>Check-in Wed Jul 22 at 3:00 PM · Checkout Thu Jul 23 at 11:00 AM</p><p>1 night · 5 adults · 3 rooms · Airport shuttle included · 0.58 miles from terminal</p></div>
+<div class="day-card" onclick="toggleDay(this)">
+  <div class="day-header">
+    <div class="day-date"><strong>23</strong>Thu Jul 23</div>
+    <div class="day-title"><h3>Fly Home · ZIPAIR ZG024</h3><p class="dsub">Departs 2:35pm · Arrives LAX 8:55am</p></div>
+    <span class="day-toggle">&#9662;</span>
+  </div>
+  <div class="day-body">
+    <ul class="activities"><li class="activity"><span class="act-time">Morning</span><div class="act-content"><strong>Hotel Breakfast and Airport Transfer</strong><p>Hotel breakfast included. Take the airport shuttle to Narita terminal. Aim to be at the airport by noon. Return pocket WiFi rental at the terminal drop box if applicable.</p><p class="act-ref note">Shuttle included · 0.58 miles to terminal</p></div></li>
+<li class="activity"><span class="act-time">2:35 PM</span><div class="act-content"><strong>ZIPAIR ZG024 · Narita to LAX · 10h 20m</strong><p>Check-in code LDX6H4. Land at LAX at 8:55am. Booking ref BUSA-24627233. The Richmond crew connects home from LAX.</p><p class="act-ref booked">BOOKED · Check-in LDX6H4 · Booking BUSA-24627233</p></div></li>
+</ul>
+    
+  </div>
+</div>
+</section>
+<section class="section" id="packing">
+<div class="section-header"><div class="section-num">Pack</div><div class="section-title"><h2>Packing <em>List</em></h2><p class="section-subtitle">Everything you need for 10 days in Japan · July heat</p></div></div>
+<div class="packing-grid">
+<div class="pack-card"><h4>Documents</h4><ul><li class="">Passport (valid 6 months past Jul 23)</li><li class="">ZIPAIR booking ref BUSA-24627233</li><li class="warn">IDP and US driver's license together</li><li class="">All activity booking confirmations</li><li class="">Airbnb confirmations for Shinjuku and Kyoto</li><li class="">Travel insurance card</li></ul></div>
+<div class="pack-card"><h4>Money</h4><ul><li class="">Credit and debit card (notify your bank)</li><li class="">Some USD cash to exchange if needed</li><li class="">Get yen from 7-Eleven ATMs on arrival</li><li class="">Suica IC card loaded at Narita (5,000 yen each)</li></ul></div>
+<div class="pack-card"><h4>Tech</h4><ul><li class="">Pocket WiFi or data SIM (order before leaving)</li><li class="">Power bank for all-day map use</li><li class="">No adapter needed (Japan uses US-style plugs)</li><li class="">Google Maps offline downloaded for Tokyo and Kyoto</li><li class="">Google Translate with Japanese language pack</li><li class="">All booking QR codes screenshotted</li></ul></div>
+<div class="pack-card"><h4>Clothing</h4><ul><li class="">Light moisture-wicking shirts for hot humid days</li><li class="">Comfortable walking shoes for 15,000 steps daily</li><li class="">Slip-on shoes for constant temple and restaurant entry</li><li class="">One nicer outfit for the geisha evening and a good dinner</li><li class="">Light rain jacket or compact umbrella (July showers)</li><li class="">Extra socks since they come off constantly</li></ul></div>
+<div class="pack-card"><h4>Day Bag</h4><ul><li class="">Small daypack or crossbody bag</li><li class="">Portable fan (or buy in Japan for 500 yen)</li><li class="">Small quick-dry towel</li><li class="">Reusable water bottle</li><li class="">Hand sanitizer and tissues</li><li class="">Sunscreen for outdoor days</li></ul></div>
+<div class="pack-card"><h4>Health</h4><ul><li class="">Prescription medications for 10 plus days</li><li class="">Motion sickness tablets for go-kart and shinkansen</li><li class="">Blister plasters for heavy walking days</li><li class="">Ibuprofen or pain relief</li><li class="">Electrolyte packets to combat July humidity</li></ul></div>
+<div class="pack-card"><h4>Luggage</h4><ul><li class="warn">ZIPAIR limit is 66 lbs (30kg) per checked bag</li><li class="warn">Pack to 56 lbs to leave room for souvenirs</li><li class="">One checked bag per person to keep it simple</li><li class="">Add bags online at zipair.net before check-in</li></ul></div>
+<div class="pack-card"><h4>For the Go-Kart (Jul 16)</h4><ul><li class="warn">IDP from AAA required, no exceptions</li><li class="warn">US driver's license carried alongside IDP</li><li class="">Closed-toe shoes required for the kart</li><li class="">1,000 yen cash per person insurance fee at venue</li></ul></div>
+</div>
+</section>
+<div class="city-div"><div class="city-div-inner"><p class="city-div-text" style="font-size:1.1rem;letter-spacing:0.3em;">Know Before You Go</p></div></div>
+
+<section class="section" id="culture">
+<div class="section-header"><div class="section-num">Culture</div><div class="section-title"><h2>Being <em>Respectful</em></h2><p class="section-subtitle">Customs, norms and expectations</p></div></div>
+
+<div class="tips-grid">
+
+<div class="tip-card">
+<h4>No Tipping — Ever</h4>
+<p>Tipping is considered rude in Japan. It can even cause offense. At restaurants, taxis, hotels, and spas — do not tip. The service is already exceptional and the price you pay is the price. Just say thank you sincerely and that is enough.</p>
+</div>
+
+<div class="tip-card">
+<h4>Shoes On and Off</h4>
+<p>You will remove your shoes constantly. At traditional restaurants, ryokans, temples, and our Kyoto machiya, shoes come off at the entrance (called the genkan). Always wear clean socks with no holes. Slip-on shoes make life much easier. Never step over the threshold without removing shoes first.</p>
+</div>
+
+<div class="tip-card">
+<h4>No Eating While Walking</h4>
+<p>Eating while walking is considered impolite in Japan. Street food at festivals and markets is fine to eat standing still near the stall, but walking through a shrine or down a street with food in hand is frowned upon. Find a spot to stop and enjoy it.</p>
+</div>
+
+<div class="tip-card">
+<h4>Escalators and Walkways</h4>
+<p>Stand on the left side of escalators and leave the right side open for people who want to walk. In Tokyo this is strictly observed. On walkways and crowded streets, stay to the left and move with the flow. Do not stop suddenly in the middle of a busy path.</p>
+</div>
+
+<div class="tip-card">
+<h4>Trash Cans Are Rare</h4>
+<p>You will not find many public trash cans in Japan. Carry a small bag for wrappers and empty bottles and dispose of them at your hotel, a convenience store, or at vending machines which often have a bin attached. Never leave trash on the street or in a temple.</p>
+</div>
+
+<div class="tip-card">
+<h4>Quiet on Public Transit</h4>
+<p>Trains and subways in Japan are extremely quiet. Keep voices low, silence your phone completely, and avoid phone calls. Eating on local trains is considered impolite though it is accepted on long-distance shinkansen. Give up priority seats to elderly or pregnant passengers without hesitation.</p>
+</div>
+
+<div class="tip-card">
+<h4>Queuing and Patience</h4>
+<p>Japanese people queue for everything and it is taken seriously. Form orderly lines at train doors, restaurants, and attractions. Do not cut in. Do not push. Patience is a form of respect here and the system works remarkably well when everyone participates.</p>
+</div>
+
+<div class="tip-card">
+<h4>At Temples and Shrines</h4>
+<p>Speak quietly and be mindful of people who are there to pray. At the water basin (temizuya) near the entrance, rinse your hands before entering — it is a purification ritual. Take photos respectfully and avoid pointing cameras at people who are praying. Some inner sanctuaries prohibit photography.</p>
+</div>
+
+<div class="tip-card">
+<h4>Tattoos</h4>
+<p>Visible tattoos can be restricted at some onsen (hot springs) and certain facilities. If anyone in the group has visible tattoos and you plan to visit an onsen, check the policy in advance. Many places now have private bath options. This is less of a concern at public attractions.</p>
+</div>
+
+<div class="tip-card">
+<h4>Pointing and Gesturing</h4>
+<p>Pointing directly at people is considered rude. When indicating a direction or a person, use an open hand with the palm facing up. Beckoning someone is done with the palm facing down and fingers waving toward you — the opposite of the Western gesture.</p>
+</div>
+
+<div class="tip-card">
+<h4>Receiving Things with Two Hands</h4>
+<p>When a shop clerk or host hands you something — change, a bag, a card, a gift — receive it with both hands. This is a sign of gratitude and respect. When handing your credit card or cash, use both hands as well. It takes about one day to make this second nature.</p>
+</div>
+
+<div class="tip-card">
+<h4>Chopstick Etiquette</h4>
+<p>Never stick chopsticks upright into a bowl of rice — this is associated with funeral rites. Never pass food chopstick to chopstick for the same reason. Rest them on the chopstick holder when not in use. Do not point with chopsticks or wave them around while talking.</p>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="language">
+<div class="section-header"><div class="section-num">Language</div><div class="section-title"><h2>Basic <em>Japanese</em></h2><p class="section-subtitle">You do not need to be fluent. A few words go a very long way.</p></div></div>
+
+<div class="tips-grid">
+
+<div class="tip-card">
+<h4>Hello / Good Morning</h4>
+<p><strong>Konnichiwa</strong> (kon-nee-chee-wah) — Hello, used during the day<br><strong>Ohayou gozaimasu</strong> (oh-hi-yoh go-zai-mahss) — Good morning<br><strong>Konbanwa</strong> (kon-bahn-wah) — Good evening</p>
+</div>
+
+<div class="tip-card">
+<h4>Thank You</h4>
+<p><strong>Arigatou gozaimasu</strong> (ah-ree-gah-toh go-zai-mahss) — Thank you very much. Use this constantly. A slight bow while saying it makes a big impression.<br><strong>Arigatou</strong> — Casual thank you among friends.</p>
+</div>
+
+<div class="tip-card">
+<h4>Please and Excuse Me</h4>
+<p><strong>Sumimasen</strong> (soo-mee-mah-sen) — Excuse me or sorry. One of the most useful words in Japan. Use it to get attention, pass someone in a crowd, or apologize for a small thing.<br><strong>Onegaishimasu</strong> (oh-neh-gai-shee-mahss) — Please (formal).</p>
+</div>
+
+<div class="tip-card">
+<h4>Yes and No</h4>
+<p><strong>Hai</strong> (hi) — Yes<br><strong>Iie</strong> (ee-eh) — No<br><strong>Daijoubu desu</strong> (dai-joh-boo dess) — It is okay / I am fine. Very useful when someone checks on you or offers something you do not need.</p>
+</div>
+
+<div class="tip-card">
+<h4>Ordering Food</h4>
+<p><strong>Kore wo kudasai</strong> (koh-reh woh koo-dah-sai) — This one please. Point to the menu item.<br><strong>Oishii</strong> (oh-ee-shee) — Delicious. Say this after eating and watch the chef or server light up.<br><strong>Okaikei onegaishimasu</strong> — The bill please.</p>
+</div>
+
+<div class="tip-card">
+<h4>Getting Around</h4>
+<p><strong>Doko desu ka</strong> (doh-koh dess kah) — Where is it? Point to the map or say the place name before this.<br><strong>Eki wa doko desu ka</strong> — Where is the train station?<br><strong>Toire wa doko desu ka</strong> — Where is the bathroom?</p>
+</div>
+
+<div class="tip-card">
+<h4>Shopping</h4>
+<p><strong>Ikura desu ka</strong> (ee-koo-rah dess kah) — How much is it?<br><strong>Mite mo ii desu ka</strong> — May I look at it?<br><strong>Kore wo kudasai</strong> — I will take this one please.</p>
+</div>
+
+<div class="tip-card">
+<h4>Useful Phrases</h4>
+<p><strong>Eigo wo hanasemasu ka</strong> — Do you speak English?<br><strong>Wakarimasen</strong> (wah-kah-ree-mah-sen) — I do not understand.<br><strong>Mou ichido onegaishimasu</strong> — One more time please.<br><strong>Shashinn wo totte mo ii desu ka</strong> — May I take a photo?</p>
+</div>
+
+<div class="tip-card">
+<h4>At the Restaurant</h4>
+<p><strong>Itadakimasu</strong> (ee-tah-dah-kee-mahss) — Said before eating, like a grace. Means roughly "I humbly receive." Always say this before your first bite.<br><strong>Gochisousama deshita</strong> (go-chee-soh-sah-mah desh-tah) — Said after finishing a meal. Means the food was a feast. Servers love to hear this.</p>
+</div>
+
+<div class="tip-card">
+<h4>Emergency</h4>
+<p><strong>Tasukete</strong> (tah-soo-keh-teh) — Help<br><strong>Kyuukyuusha wo yonde kudasai</strong> — Please call an ambulance<br><strong>Keisatsu wo yonde kudasai</strong> — Please call the police<br>Emergency number in Japan: <strong>110</strong> (police) · <strong>119</strong> (ambulance/fire)</p>
+</div>
+
+<div class="tip-card">
+<h4>The Google Translate Trick</h4>
+<p>Download Google Translate before leaving and save Japanese to your offline languages. The camera mode lets you point your phone at Japanese text — menus, signs, labels — and it translates in real time on screen. This is genuinely magic and solves almost every language barrier you will encounter.</p>
+</div>
+
+<div class="tip-card">
+<h4>A Note on Pronunciation</h4>
+<p>Japanese is phonetic and consistent. Every vowel sounds the same every time: A = "ah", I = "ee", U = "oo", E = "eh", O = "oh". Once you know this, every word is pronounceable. Japanese people greatly appreciate any attempt at the language, even imperfect. Try and smile — it always lands well.</p>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="tips">
+<div class="section-header"><div class="section-num">Tips</div><div class="section-title"><h2>Need to <em>Know</em></h2><p class="section-subtitle">Logistics, etiquette and essentials</p></div></div>
+<div class="tips-grid">
+<div class="tip-card"><h4>IDP · International Driving Permit</h4><p>Required for the go-kart on Jul 16. Get at any AAA office or order at aaa.com/idp. Allow 7 to 10 days for delivery if ordering by mail. Bring both your IDP and US driver's license on the day.</p></div>
+<div class="tip-card"><h4>ZIPAIR Luggage</h4><p>Checked bags must be added at zipair.net before check-in using booking ref BUSA-24627233. Do it online to avoid the airport surcharge. Baggage limit is 66 lbs (30kg) per bag. Pack to 56 lbs to leave room for souvenirs. Check-in codes: LAX to Tokyo is BS65N4, Tokyo to LAX is LDX6H4.</p></div>
+<div class="tip-card"><h4>Shinkansen Reservations</h4><p>Book reserved seats on the Nozomi shinkansen from June 19 (Tokyo to Kyoto, Jul 19) and June 22 (Kyoto to Narita, Jul 22) at jr-central.co.jp. Tickets go on sale exactly 1 month in advance. Do not wait.</p></div>
+<div class="tip-card"><h4>Money and IC Cards</h4><p>Pick up Suica IC cards at Narita airport. Load 5,000 yen each for transit. Use only 7-Eleven or Japan Post ATMs for cash withdrawals. Most other ATMs reject foreign cards. Japan is very cash-heavy outside of Tokyo.</p></div>
+<div class="tip-card"><h4>WiFi and SIM</h4><p>Rent a pocket WiFi or get a data SIM before leaving. Order online from IIJmio or Mobal and pick up at Narita arrivals. One device can share hotspot for the whole group.</p></div>
+<div class="tip-card"><h4>July Weather</h4><p>Hot and humid, 30 to 35 degrees C (86 to 95F). Wear light, moisture-wicking clothes. Carry a small towel. Buy a portable fan at any Don Quijote for about 500 yen.</p></div>
+<div class="tip-card"><h4>Food Etiquette</h4><p>No tipping ever. No eating while walking (except at markets and festivals). Slurping ramen loudly is a compliment to the chef. Most restaurants have plastic food models outside so pointing is completely fine.</p></div>
+<div class="tip-card"><h4>Shoes</h4><p>15,000 to 20,000 steps per day is normal. Comfortable walking shoes are essential. Slip-ons are very useful since shoes are removed constantly at temples, restaurants, and the machiya.</p></div>
+<div class="tip-card"><h4>teamLab Planets</h4><p>You walk through water. Wear something you are fine getting wet from the knees down. QR code appears on teamlabplanets.dmm.com on the morning of your entry date.</p></div>
+<div class="tip-card"><h4>Gion Matsuri</h4><p>The festival streets close to traffic around sunset each evening you are in Kyoto (Jul 19 to 22). Cash only at the stalls. Wearing a yukata is optional but very much encouraged. Rent one near Gion for about 3,000 to 5,000 yen including help dressing.</p></div>
+</div>
+</section>
+<div class="city-div"><div class="city-div-inner"><p class="city-div-text" style="font-size:1.1rem;letter-spacing:0.3em;">Trip Costs</p></div></div>
+<section class="costs-section" id="costs">
+<div class="section-header"><div class="section-num">Costs</div><div class="section-title"><h2>Cost <em>Breakdown</em></h2><p class="section-subtitle">Per person · All confirmed bookings</p></div></div>
+<div class="person-cost-block">
+  <div class="person-cost-header"><h3>Charlie</h3><span class="total-badge">Total: $2,640</span></div>
+  <div class="cost-category"><span>Accommodation</span></div><div class="cost-row"><span class="cost-label">Shinjuku Airbnb (Jul 14 to 19)</span><span class="cost-amt">$341.93</span></div><div class="cost-row"><span class="cost-label">Kyoto Machiya (Jul 19 to 22)</span><span class="cost-amt">$359.79</span></div><div class="cost-row"><span class="cost-label">Narita Tobu Hotel (Jul 22 to 23)</span><span class="cost-amt">$47.20</span></div><div class="cost-category"><span>Transport</span></div><div class="cost-row"><span class="cost-label">Hertz SUV share · Jul 9 to 12</span><span class="cost-amt">$40.10</span></div><div class="cost-row"><span class="cost-label">Checked Bags · ZG023 LAX to Tokyo (share of $370)</span><span class="cost-amt">$92.50</span></div><div class="cost-row"><span class="cost-label">Checked Bags · ZG024 Tokyo to LAX (share of $370)</span><span class="cost-amt">$92.50</span></div><div class="cost-row"><span class="cost-label">ZIPAIR Flights ZG023 and ZG024</span><span class="cost-amt">$1,124.20</span></div><div class="cost-category"><span>Activities</span></div><div class="cost-row"><span class="cost-label">E-Bike Tour Tokyo · Jul 15</span><span class="cost-amt">$64.26</span></div><div class="cost-row"><span class="cost-label">Sushi Making Class · Jul 16</span><span class="cost-amt">$58.59</span></div><div class="cost-row"><span class="cost-label">Go-Kart Shibuya · Jul 16</span><span class="cost-amt">$106.64</span></div><div class="cost-row"><span class="cost-label">teamLab Planets · Jul 17</span><span class="cost-amt">$28.00</span></div><div class="cost-row"><span class="cost-label">Sumo Show · Jul 18</span><span class="cost-amt">$78.12</span></div><div class="cost-row"><span class="cost-label">Kyoto E-Bike · Jul 20</span><span class="cost-amt">$113.89</span></div><div class="cost-row"><span class="cost-label">Geisha Show · Jul 20</span><span class="cost-amt">$74.98</span></div><div class="cost-row"><span class="cost-label">Dodgers Game · Jul 10</span><span class="cost-amt">$58.60</span></div><div class="cost-row"><span class="cost-label">Cinespia · Jul 11</span><span class="cost-amt">$31.02</span></div>
+  <div class="cost-subtotal"><span>Total</span><span class="sub-amt">$2,640</span></div>
+  
+</div>
+<div class="person-cost-block">
+  <div class="person-cost-header"><h3>Mark</h3><span class="total-badge">Total: $2,757</span></div>
+  <div class="cost-category"><span>Accommodation</span></div><div class="cost-row"><span class="cost-label">WeHo Airbnb (Jul 9 to 13)</span><span class="cost-amt">$243.93</span></div><div class="cost-row"><span class="cost-label">Shinjuku Airbnb (Jul 14 to 19)</span><span class="cost-amt">$341.93</span></div><div class="cost-row"><span class="cost-label">Kyoto Machiya (Jul 19 to 22)</span><span class="cost-amt">$359.79</span></div><div class="cost-row"><span class="cost-label">Narita Tobu Hotel (Jul 22 to 23)</span><span class="cost-amt">$47.20</span></div><div class="cost-row"><span class="cost-label">Hyatt Place LAX (Jul 23 to 24)</span><span class="cost-amt">$80.89</span></div><div class="cost-category"><span>Transport</span></div><div class="cost-row"><span class="cost-label">Hertz SUV share · Jul 9 to 12</span><span class="cost-amt">$50.13</span></div><div class="cost-row"><span class="cost-label">Checked Bags · ZG023 LAX to Tokyo (share of $370)</span><span class="cost-amt">$92.50</span></div><div class="cost-row"><span class="cost-label">Checked Bags · ZG024 Tokyo to LAX (share of $370)</span><span class="cost-amt">$92.50</span></div><div class="cost-row"><span class="cost-label">ZIPAIR Flights ZG023 and ZG024</span><span class="cost-amt">$1,124.20</span></div><div class="cost-category"><span>Activities</span></div><div class="cost-row"><span class="cost-label">E-Bike Tour Tokyo · Jul 15</span><span class="cost-amt">$64.26</span></div><div class="cost-row"><span class="cost-label">Sushi Making Class · Jul 16</span><span class="cost-amt">$58.59</span></div><div class="cost-row"><span class="cost-label">Go-Kart Shibuya · Jul 16</span><span class="cost-amt">$106.64</span></div><div class="cost-row"><span class="cost-label">teamLab Planets · Jul 17</span><span class="cost-amt">$28.00</span></div><div class="cost-row"><span class="cost-label">Sumo Show · Jul 18</span><span class="cost-amt">$78.12</span></div><div class="cost-row"><span class="cost-label">Kyoto E-Bike · Jul 20</span><span class="cost-amt">$113.89</span></div><div class="cost-row"><span class="cost-label">Geisha Show · Jul 20</span><span class="cost-amt">$74.98</span></div><div class="cost-row"><span class="cost-label">Dodgers Game · Jul 10</span><span class="cost-amt">$58.60</span></div><div class="cost-row"><span class="cost-label">Cinespia · Jul 11</span><span class="cost-amt">$31.02</span></div>
+  <div class="cost-subtotal"><span>Total</span><span class="sub-amt">$2,757</span></div>
+  
+</div>
+<div class="person-cost-block">
+  <div class="person-cost-header"><h3>Linda</h3><span class="total-badge">Total: $2,757</span></div>
+  <div class="cost-category"><span>Accommodation</span></div><div class="cost-row"><span class="cost-label">WeHo Airbnb (Jul 9 to 13)</span><span class="cost-amt">$243.93</span></div><div class="cost-row"><span class="cost-label">Shinjuku Airbnb (Jul 14 to 19)</span><span class="cost-amt">$341.93</span></div><div class="cost-row"><span class="cost-label">Kyoto Machiya (Jul 19 to 22)</span><span class="cost-amt">$359.79</span></div><div class="cost-row"><span class="cost-label">Narita Tobu Hotel (Jul 22 to 23)</span><span class="cost-amt">$47.20</span></div><div class="cost-row"><span class="cost-label">Hyatt Place LAX (Jul 23 to 24)</span><span class="cost-amt">$80.89</span></div><div class="cost-category"><span>Transport</span></div><div class="cost-row"><span class="cost-label">Hertz SUV share · Jul 9 to 12</span><span class="cost-amt">$50.13</span></div><div class="cost-row"><span class="cost-label">Checked Bags · ZG023 LAX to Tokyo (share of $370)</span><span class="cost-amt">$92.50</span></div><div class="cost-row"><span class="cost-label">Checked Bags · ZG024 Tokyo to LAX (share of $370)</span><span class="cost-amt">$92.50</span></div><div class="cost-row"><span class="cost-label">ZIPAIR Flights ZG023 and ZG024</span><span class="cost-amt">$1,124.20</span></div><div class="cost-category"><span>Activities</span></div><div class="cost-row"><span class="cost-label">E-Bike Tour Tokyo · Jul 15</span><span class="cost-amt">$64.26</span></div><div class="cost-row"><span class="cost-label">Sushi Making Class · Jul 16</span><span class="cost-amt">$58.59</span></div><div class="cost-row"><span class="cost-label">Go-Kart Shibuya · Jul 16</span><span class="cost-amt">$106.64</span></div><div class="cost-row"><span class="cost-label">teamLab Planets · Jul 17</span><span class="cost-amt">$28.00</span></div><div class="cost-row"><span class="cost-label">Sumo Show · Jul 18</span><span class="cost-amt">$78.12</span></div><div class="cost-row"><span class="cost-label">Kyoto E-Bike · Jul 20</span><span class="cost-amt">$113.89</span></div><div class="cost-row"><span class="cost-label">Geisha Show · Jul 20</span><span class="cost-amt">$74.98</span></div><div class="cost-row"><span class="cost-label">Dodgers Game · Jul 10</span><span class="cost-amt">$58.60</span></div><div class="cost-row"><span class="cost-label">Cinespia · Jul 11</span><span class="cost-amt">$31.02</span></div>
+  <div class="cost-subtotal"><span>Total</span><span class="sub-amt">$2,757</span></div>
+  
+</div>
+<div class="person-cost-block">
+  <div class="person-cost-header"><h3>Katie</h3><span class="total-badge">Total: $2,757</span></div>
+  <div class="cost-category"><span>Accommodation</span></div><div class="cost-row"><span class="cost-label">WeHo Airbnb (Jul 9 to 13)</span><span class="cost-amt">$243.93</span></div><div class="cost-row"><span class="cost-label">Shinjuku Airbnb (Jul 14 to 19)</span><span class="cost-amt">$341.93</span></div><div class="cost-row"><span class="cost-label">Kyoto Machiya (Jul 19 to 22)</span><span class="cost-amt">$359.79</span></div><div class="cost-row"><span class="cost-label">Narita Tobu Hotel (Jul 22 to 23)</span><span class="cost-amt">$47.20</span></div><div class="cost-row"><span class="cost-label">Hyatt Place LAX (Jul 23 to 24)</span><span class="cost-amt">$80.89</span></div><div class="cost-category"><span>Transport</span></div><div class="cost-row"><span class="cost-label">Hertz SUV share · Jul 9 to 12</span><span class="cost-amt">$50.13</span></div><div class="cost-row"><span class="cost-label">Checked Bags · ZG023 LAX to Tokyo (share of $370)</span><span class="cost-amt">$92.50</span></div><div class="cost-row"><span class="cost-label">Checked Bags · ZG024 Tokyo to LAX (share of $370)</span><span class="cost-amt">$92.50</span></div><div class="cost-row"><span class="cost-label">ZIPAIR Flights ZG023 and ZG024</span><span class="cost-amt">$1,124.20</span></div><div class="cost-category"><span>Activities</span></div><div class="cost-row"><span class="cost-label">E-Bike Tour Tokyo · Jul 15</span><span class="cost-amt">$64.26</span></div><div class="cost-row"><span class="cost-label">Sushi Making Class · Jul 16</span><span class="cost-amt">$58.59</span></div><div class="cost-row"><span class="cost-label">Go-Kart Shibuya · Jul 16</span><span class="cost-amt">$106.64</span></div><div class="cost-row"><span class="cost-label">teamLab Planets · Jul 17</span><span class="cost-amt">$28.00</span></div><div class="cost-row"><span class="cost-label">Sumo Show · Jul 18</span><span class="cost-amt">$78.12</span></div><div class="cost-row"><span class="cost-label">Kyoto E-Bike · Jul 20</span><span class="cost-amt">$113.89</span></div><div class="cost-row"><span class="cost-label">Geisha Show · Jul 20</span><span class="cost-amt">$74.98</span></div><div class="cost-row"><span class="cost-label">Dodgers Game · Jul 10</span><span class="cost-amt">$58.60</span></div><div class="cost-row"><span class="cost-label">Cinespia · Jul 11</span><span class="cost-amt">$31.02</span></div>
+  <div class="cost-subtotal"><span>Total</span><span class="sub-amt">$2,757</span></div>
+  
+</div>
+<div class="person-cost-block">
+  <div class="person-cost-header"><h3>Brian</h3><span class="total-badge">Total: $1,538</span></div>
+  <div class="cost-category"><span>Accommodation</span></div><div class="cost-row"><span class="cost-label">WeHo Airbnb (Jul 9 to 13)</span><span class="cost-amt">$243.93</span></div><div class="cost-row"><span class="cost-label">Shinjuku Airbnb (Jul 14 to 19)</span><span class="cost-amt">$341.93</span></div><div class="cost-row"><span class="cost-label">Kyoto Machiya (Jul 19 to 22)</span><span class="cost-amt">$359.79</span></div><div class="cost-row"><span class="cost-label">Narita Tobu Hotel (Jul 22 to 23)</span><span class="cost-amt">$47.20</span></div><div class="cost-row"><span class="cost-label">Hyatt Place LAX (Jul 23 to 24)</span><span class="cost-amt">$80.89</span></div><div class="cost-category"><span>Transport</span></div><div class="cost-row"><span class="cost-label">Hertz SUV share · Jul 9 to 12</span><span class="cost-amt">$50.13</span></div><div class="cost-row"><span class="cost-label">Checked Bags · ZG023 and ZG024 (booked separately)</span><span class="cost-amt">See Brian's booking</span></div><div class="cost-category"><span>Activities</span></div><div class="cost-row"><span class="cost-label">E-Bike Tour Tokyo · Jul 15</span><span class="cost-amt">$64.26</span></div><div class="cost-row"><span class="cost-label">Sushi Making Class · Jul 16</span><span class="cost-amt">$58.59</span></div><div class="cost-row"><span class="cost-label">Go-Kart Shibuya · Jul 16</span><span class="cost-amt">$106.64</span></div><div class="cost-row"><span class="cost-label">teamLab Planets · Jul 17</span><span class="cost-amt">$28.00</span></div><div class="cost-row"><span class="cost-label">Sumo Show · Jul 18</span><span class="cost-amt">$78.12</span></div><div class="cost-row"><span class="cost-label">Kyoto E-Bike · Jul 20</span><span class="cost-amt">$113.89</span></div><div class="cost-row"><span class="cost-label">Geisha Show · Jul 20</span><span class="cost-amt">$74.98</span></div><div class="cost-row"><span class="cost-label">Dodgers Game · Jul 10</span><span class="cost-amt">$58.60</span></div><div class="cost-row"><span class="cost-label">Cinespia · Jul 11</span><span class="cost-amt">$31.02</span></div>
+  <div class="cost-subtotal"><span>Total</span><span class="sub-amt">$1,538</span></div>
+  <div style="padding:0.6rem 1.4rem;font-family:Space Mono,monospace;font-size:0.55rem;color:var(--mist);border-top:1px solid rgba(26,20,16,0.06);">Flights not included above. Brian's checked bags are booked separately under his own reservation.</div>
+</div>
+</section>
+<section class="simple-schedule" id="simple-schedule" style="max-width:900px;margin:0 auto;padding:2rem 1.5rem;">
+<div class="section-header"><div class="section-num">Overview</div><div class="section-title"><h2>Trip <em>at a Glance</em></h2><p class="section-subtitle">Jul 9 to Jul 24, 2026</p></div></div>
+<div class="sdr sdr-city"><span class="sdr-date" style="color:var(--gold);">LOS ANGELES</span><div><span class="sdr-where">Jul 9 to 13 · West Hollywood Airbnb</span></div></div>
+<div class="sdr"><span class="sdr-date">Thu Jul 9</span><div><strong>Family arrives from Richmond</strong><span class="sdr-where">Hertz pickup 12pm · West Hollywood Airbnb</span></div></div>
+<div class="sdr"><span class="sdr-date">Fri Jul 10</span><div><strong>Explore WeHo · Dodgers Game 7:10pm</strong><span class="sdr-where">Griffith Observatory afternoon · Dodger Stadium evening</span></div></div>
+<div class="sdr"><span class="sdr-date">Sat Jul 11</span><div><strong>Beach day · Cinespia 7:15pm</strong><span class="sdr-where">Santa Monica · Venice · Hollywood Forever Cemetery</span></div></div>
+<div class="sdr"><span class="sdr-date">Sun Jul 12</span><div><strong>Melrose Trading Post · Hertz return 1pm</strong><span class="sdr-where">Pack up · Pre-book Ubers for tomorrow morning</span></div></div>
+<div class="sdr"><span class="sdr-date">Mon Jul 13</span><div><strong>Fly LAX to Narita · ZIPAIR ZG023</strong><span class="sdr-where">Ubers at 7:30am · Departs 10:55am · Check-in BS65N4</span></div></div>
+<div class="sdr sdr-city"><span class="sdr-date" style="color:var(--gold);">TOKYO</span><div><span class="sdr-where">Jul 14 to 19 · Shinjuku Airbnb · Okubo</span></div></div>
+<div class="sdr"><span class="sdr-date">Tue Jul 14</span><div><strong>Arrive Tokyo · Shinjuku settle in</strong><span class="sdr-where">N'EX to Shinjuku · Omoide Yokocho dinner</span></div></div>
+<div class="sdr"><span class="sdr-date">Wed Jul 15</span><div><strong>E-Bike tour 10am · Sushi class 2pm · Shibuya Crossing</strong><span class="sdr-where">Tsukiji · Ginza · Kaminarimon · Shibuya Sky</span></div></div>
+<div class="sdr"><span class="sdr-date">Thu Jul 16</span><div><strong>Go-Kart 10am · Sushi class 2pm · Senso-ji</strong><span class="sdr-where">Shibuya · Kaminarimon Asakusa · Need IDP</span></div></div>
+<div class="sdr"><span class="sdr-date">Fri Jul 17</span><div><strong>Tsukiji breakfast · Ginza · teamLab Planets 2pm</strong><span class="sdr-where">Entry window 2:00 to 2:30pm · Toyosu · Get wet from knees down</span></div></div>
+<div class="sdr"><span class="sdr-date">Sat Jul 18</span><div><strong>Ueno · Sumo Show 3pm · Golden Gai</strong><span class="sdr-where">Tokyo National Museum · Shinjuku</span></div></div>
+<div class="sdr"><span class="sdr-date">Sun Jul 19</span><div><strong>Meiji Shrine · Harajuku · Shinkansen to Kyoto</strong><span class="sdr-where">Checkout by 10am · Check-in Kyoto after 4pm · Gion Matsuri night 1</span></div></div>
+<div class="sdr sdr-city"><span class="sdr-date" style="color:var(--gold);">KYOTO</span><div><span class="sdr-where">Jul 19 to 22 · Kyotofish-Nishiki Machiya · Higashiyama · Gion Matsuri</span></div></div>
+<div class="sdr"><span class="sdr-date">Mon Jul 20</span><div><strong>Kyoto E-Bike 12:30pm · Geisha Show 4pm · Yoiyama night</strong><span class="sdr-where">Hidden Kyoto · Traditional performance · Festival streets</span></div></div>
+<div class="sdr"><span class="sdr-date">Tue Jul 21</span><div><strong>Arashiyama bamboo 6:30am · Fushimi Inari · Biggest Yoiyama night</strong><span class="sdr-where">Go before 8am · Torii gates at golden hour · Festival finale</span></div></div>
+<div class="sdr"><span class="sdr-date">Wed Jul 22</span><div><strong>Kinkaku-ji · Nishiki Market · Depart to Narita</strong><span class="sdr-where">Checkout by 10am · Narita Tobu Hotel tonight</span></div></div>
+<div class="sdr sdr-city"><span class="sdr-date" style="color:var(--gold);">HOME</span><div><span class="sdr-where">Jul 23 · ZIPAIR ZG024 · Narita to LAX</span></div></div>
+<div class="sdr"><span class="sdr-date">Thu Jul 23</span><div><strong>Fly Narita to LAX · ZIPAIR ZG024</strong><span class="sdr-where">Departs 2:35pm · Arrives LAX 8:55am · Check-in LDX6H4</span></div></div>
+</section>
+<footer>Have a wonderful trip &nbsp;&middot;&nbsp; Mark &nbsp;&middot;&nbsp; Linda &nbsp;&middot;&nbsp; Katie &nbsp;&middot;&nbsp; Brian &nbsp;&middot;&nbsp; Charlie &nbsp;&middot;&nbsp; July 2026</footer>
+<script>
+function toggleDay(card){card.classList.toggle('open');}
+function goto(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+function toggleSimple(){
+  const btn=document.getElementById('simple-toggle');
+  const isSimple=document.body.classList.toggle('simple');
+  btn.textContent=isSimple?'Full View':'Simple View';
+  btn.style.borderColor=isSimple?'var(--red)':'var(--mist)';
+  btn.style.color=isSimple?'var(--red)':'';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.section').forEach(sec=>{
+  const first=sec.querySelector('.day-card');
+  if(first)first.classList.add('open');
+});
+
+function toggleFood(foodId, btn) {
+  const inner = document.getElementById(foodId);
+  const isOpen = inner.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  btn.querySelector('span:first-child').textContent = isOpen ? 'Hide Food Suggestions' : 'Where to Eat';
+}
+</script>
+<script>
+const mapData = {};
+const mapInstances = {};
+
+
+  mapData['map_jul14'] = {
+    points: [
+      { lat:35.6938, lng:139.7034, label:"&#x2302;", name:"Shinjuku Airbnb", time:"Home Base", area:"Okubo, Shinjuku", isHome:true },
+      { lat:35.7647, lng:140.386, label:"1", name:"Narita Airport", time:"Arrival", area:"Chiba", isHome:false },
+      { lat:35.6938, lng:139.7034, label:"2", name:"Shinjuku Check-In", time:"After 3pm", area:"Okubo", isHome:false },
+      { lat:35.6938, lng:139.6991, label:"3", name:"Omoide Yokocho", time:"Evening", area:"Shinjuku West Exit", isHome:false },
+    ]
+  };
+
+  mapData['map_jul15'] = {
+    points: [
+      { lat:35.6938, lng:139.7034, label:"&#x2302;", name:"Shinjuku Airbnb", time:"Home Base", area:"Okubo, Shinjuku", isHome:true },
+      { lat:35.6654, lng:139.7707, label:"1", name:"E-Bike Tour Start · Tsukiji", time:"10:00 AM", area:"Tsukiji", isHome:false },
+      { lat:35.6414, lng:139.7003, label:"2", name:"Sushi Making Class · Meguro", time:"2:00 PM", area:"Kaminarimon", isHome:false },
+      { lat:35.6595, lng:139.7005, label:"3", name:"Shibuya Crossing", time:"Sunset", area:"Shibuya", isHome:false },
+    ]
+  };
+
+  mapData['map_jul16'] = {
+    points: [
+      { lat:35.6938, lng:139.7034, label:"&#x2302;", name:"Shinjuku Airbnb", time:"Home Base", area:"Okubo, Shinjuku", isHome:true },
+      { lat:35.6595, lng:139.7005, label:"1", name:"Go-Kart · Shibuya Crossing", time:"10:00 AM", area:"Shibuya", isHome:false },
+      { lat:35.7116, lng:139.7977, label:"2", name:"Sushi Making Class", time:"2:00 PM", area:"Kaminarimon, Asakusa", isHome:false },
+      { lat:35.7147, lng:139.7967, label:"3", name:"Senso-ji Temple", time:"Late Afternoon", area:"Asakusa", isHome:false },
+    ]
+  };
+
+  mapData['map_jul17'] = {
+    points: [
+      { lat:35.6938, lng:139.7034, label:"&#x2302;", name:"Shinjuku Airbnb", time:"Home Base", area:"Okubo, Shinjuku", isHome:true },
+      { lat:35.6654, lng:139.7707, label:"1", name:"Tsukiji Outer Market", time:"8:00 AM", area:"Tsukiji", isHome:false },
+      { lat:35.6717, lng:139.7649, label:"2", name:"Ginza Stroll", time:"Midday", area:"Ginza", isHome:false },
+      { lat:35.6495, lng:139.7941, label:"3", name:"teamLab Planets · Toyosu", time:"2:00 PM", area:"Toyosu", isHome:false },
+    ]
+  };
+
+  mapData['map_jul18'] = {
+    points: [
+      { lat:35.6938, lng:139.7034, label:"&#x2302;", name:"Shinjuku Airbnb", time:"Home Base", area:"Okubo, Shinjuku", isHome:true },
+      { lat:35.7143, lng:139.7742, label:"1", name:"Ueno Park and Museum", time:"Morning", area:"Ueno", isHome:false },
+      { lat:35.6905, lng:139.6995, label:"2", name:"Sumo Show · Shinjuku", time:"3:00 PM", area:"Shinjuku", isHome:false },
+      { lat:35.6935, lng:139.7017, label:"3", name:"Golden Gai", time:"Evening", area:"Shinjuku", isHome:false },
+    ]
+  };
+
+  mapData['map_jul19_tokyo'] = {
+    points: [
+      { lat:35.6938, lng:139.7034, label:"&#x2302;", name:"Shinjuku Airbnb", time:"Home Base", area:"Okubo, Shinjuku", isHome:true },
+      { lat:35.6763, lng:139.6993, label:"1", name:"Meiji Jingu Shrine", time:"Morning", area:"Harajuku", isHome:false },
+      { lat:35.6702, lng:139.7026, label:"2", name:"Takeshita Street", time:"Midday", area:"Harajuku", isHome:false },
+      { lat:35.6812, lng:139.7671, label:"3", name:"Tokyo Station · Shinkansen", time:"Afternoon", area:"Marunouchi", isHome:false },
+    ]
+  };
+
+  mapData['map_jul19_kyoto'] = {
+    points: [
+      { lat:35.0019, lng:135.775, label:"&#x2302;", name:"Kyotofish-Nishiki Machiya", time:"Home Base", area:"Higashiyama, Kyoto", isHome:true },
+      { lat:34.9858, lng:135.7588, label:"1", name:"Kyoto Station · Arrive", time:"Afternoon", area:"Kyoto Station", isHome:false },
+      { lat:35.0019, lng:135.775, label:"2", name:"Check In · Kyotofish-Nishiki", time:"4:00 PM", area:"Higashiyama", isHome:false },
+      { lat:35.0037, lng:135.7754, label:"3", name:"Gion Matsuri · Yoiyama Night", time:"Evening", area:"Shijo · Gion", isHome:false },
+    ]
+  };
+
+  mapData['map_jul20'] = {
+    points: [
+      { lat:35.0019, lng:135.775, label:"&#x2302;", name:"Kyotofish-Nishiki Machiya", time:"Home Base", area:"Higashiyama, Kyoto", isHome:true },
+      { lat:35.0116, lng:135.7681, label:"1", name:"Kyoto E-Bike Tour Start", time:"12:30 PM", area:"Nishiki area", isHome:false },
+      { lat:35.0039, lng:135.7745, label:"2", name:"Geisha Show", time:"4:00 PM", area:"Gion", isHome:false },
+      { lat:35.0037, lng:135.7754, label:"3", name:"Gion Matsuri · Yoiyama Night", time:"Evening", area:"Shijo · Gion", isHome:false },
+    ]
+  };
+
+  mapData['map_jul21'] = {
+    points: [
+      { lat:35.0019, lng:135.775, label:"&#x2302;", name:"Kyotofish-Nishiki Machiya", time:"Home Base", area:"Higashiyama, Kyoto", isHome:true },
+      { lat:35.0095, lng:135.6731, label:"1", name:"Arashiyama Bamboo Grove", time:"6:30 AM", area:"Arashiyama", isHome:false },
+      { lat:34.9671, lng:135.7727, label:"2", name:"Fushimi Inari Taisha", time:"Late Afternoon", area:"Fushimi", isHome:false },
+      { lat:35.0037, lng:135.7754, label:"3", name:"Gion Matsuri · Biggest Yoiyama Night", time:"Evening", area:"Shijo · Gion", isHome:false },
+    ]
+  };
+
+  mapData['map_jul22'] = {
+    points: [
+      { lat:35.0019, lng:135.775, label:"&#x2302;", name:"Kyotofish-Nishiki Machiya", time:"Home Base", area:"Higashiyama, Kyoto", isHome:true },
+      { lat:35.0394, lng:135.7292, label:"1", name:"Kinkaku-ji and Ryoan-ji", time:"9:00 AM", area:"Northwest Kyoto", isHome:false },
+      { lat:35.0116, lng:135.7681, label:"2", name:"Nishiki Market", time:"Midday", area:"Central Kyoto", isHome:false },
+      { lat:35.0265, lng:135.7923, label:"3", name:"Philosopher's Path and Nanzen-ji", time:"Afternoon", area:"Higashiyama", isHome:false },
+    ]
+  };
+
+
+function toggleMap(mapId, btn) {
+  const wrap = document.getElementById(mapId + '-wrap');
+  const isOpen = wrap.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  btn.querySelector('span:first-child').textContent = isOpen ? 'Hide Map' : 'Show Day Map';
+  
+  if (isOpen && !mapInstances[mapId]) {
+    initMap(mapId);
+  }
+}
+
+function initMap(mapId) {
+  const data = mapData[mapId];
+  if (!data) return;
+  
+  const map = L.map(mapId, { zoomControl: true, scrollWheelZoom: false });
+  mapInstances[mapId] = map;
+  
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors',
+    maxZoom: 18,
+  }).addTo(map);
+  
+  const latlngs = [];
+  
+  data.points.forEach(p => {
+    let icon;
+    if (p.isHome) {
+      icon = L.divIcon({
+        html: `<div style="background:#e74c3c;color:white;width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;border:2.5px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.35);"><span style="transform:rotate(45deg);font-size:16px;">&#x2302;</span></div>`,
+        className: '',
+        iconSize: [32, 32],
+        iconAnchor: [16, 32],
+      });
+    } else {
+      icon = L.divIcon({
+        html: `<div style="background:#c0392b;color:white;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:13px;font-weight:700;border:2.5px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);">${p.label}</div>`,
+        className: '',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+      });
+    }
+    
+    L.marker([p.lat, p.lng], { icon })
+      .addTo(map)
+      .bindPopup(`<strong>${p.name}</strong><br><span style="font-size:11px;color:#8a9aa8;">${p.time} · ${p.area}</span>`);
+    
+    latlngs.push([p.lat, p.lng]);
+  });
+  
+  // Bold route line
+  L.polyline(latlngs, { color: '#c0392b', weight: 5, opacity: 0.8 }).addTo(map);
+  
+  map.fitBounds(latlngs, { padding: [45, 45] });
+}
+</script>
+</body>
+</html>
